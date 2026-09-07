@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Sparkles, ArrowRight } from "lucide-react";
 
 interface CategoryGridProps {
   onSelectCategory: (categoryName: string) => void;
@@ -11,35 +11,52 @@ interface CategoryGridProps {
 const CATEGORIES = [
   {
     id: "kitchens",
-    title: "KITCHENS",
+    title: "CULINARY KITCHENS",
+    filter: "kitchens",
     image: "/images/cat_kitchen.jpg",
     hasSaveBadge: false,
     itemCount: "42 Designs Available",
+    tag: "ERGONOMIC & ACRYLIC",
   },
   {
     id: "bathrooms",
-    title: "BATHROOMS",
+    title: "SPA BATHROOMS",
+    filter: "bathrooms",
     image: "/images/cat_bathroom.jpg",
     hasSaveBadge: false,
     itemCount: "28 Spa Suites",
+    tag: "CONCEALED LUXURY",
   },
   {
     id: "workspaces",
-    title: "WORKSPACES",
+    title: "EXECUTIVE SUITES",
+    filter: "workspaces",
     image: "/images/cat_workspace.jpg",
     hasSaveBadge: true,
-    itemCount: "35 Executive Setups",
+    itemCount: "35 Custom Setups",
+    tag: "ACOUSTIC PANELS",
   },
   {
     id: "outdoor",
-    title: "OUTDOOR",
+    title: "BALCONY & SIT-OUT",
+    filter: "outdoor",
     image: "/images/cat_outdoor.jpg",
     hasSaveBadge: true,
     itemCount: "19 Deck & Patio Plans",
+    tag: "TEAK DECK & VINES",
   },
 ];
 
+const FILTER_TABS = [
+  { id: "all", label: "All Spaces" },
+  { id: "kitchens", label: "Kitchens" },
+  { id: "bathrooms", label: "Bathrooms" },
+  { id: "workspaces", label: "Workspaces" },
+  { id: "outdoor", label: "Outdoor" },
+];
+
 export default function CategoryGrid({ onSelectCategory, onShowToast }: CategoryGridProps) {
+  const [activeFilter, setActiveFilter] = useState("all");
   const [savedItems, setSavedItems] = useState<Record<string, boolean>>({
     workspaces: true,
     outdoor: true,
@@ -54,27 +71,51 @@ export default function CategoryGrid({ onSelectCategory, onShowToast }: Category
     });
   };
 
+  const filteredCategories = activeFilter === "all"
+    ? CATEGORIES
+    : CATEGORIES.filter((c) => c.filter === activeFilter);
+
   return (
-    <section id="residential" className="py-16 bg-white border-t border-gray-100">
+    <section id="residential" className="py-20 bg-[#F9F8F5] border-t border-[#183B30]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* SECTION HEADER MATCHING MOCKUP */}
+        {/* SECTION HEADER */}
         <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-wider uppercase text-black font-sans">
-            EXPLORE BY CATEGORY
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#2D5E4D] block mb-2">
+            CURATED ARCHITECTURAL SPACES
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-[#102820] font-sans">
+            Explore Spaces by Category
           </h2>
-          <div className="w-12 h-0.5 bg-red-600 mx-auto mt-3" />
+          <div className="w-16 h-1 bg-gradient-to-r from-[#102820] via-[#D4AF37] to-[#2D5E4D] mx-auto mt-3 rounded-full" />
+        </div>
+
+        {/* KUMO INTERACTIVE FILTER PILLS */}
+        <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-10">
+          {FILTER_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveFilter(tab.id)}
+              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                activeFilter === tab.id
+                  ? "bg-[#102820] text-white shadow-md shadow-[#102820]/30 scale-105"
+                  : "bg-white text-[#183B30] border border-[#183B30]/20 hover:bg-[#EAF2EC] hover:border-[#2D5E4D]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         {/* 4 CATEGORY CARDS GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CATEGORIES.map((cat) => {
+          {filteredCategories.map((cat) => {
             const isSaved = savedItems[cat.id];
             return (
               <div
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.title)}
-                className="relative group cursor-pointer overflow-hidden rounded-xl h-[320px] bg-neutral-900 shadow-md hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1"
+                className="relative group cursor-pointer overflow-hidden rounded-3xl h-[380px] bg-neutral-900 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-[#D4AF37]/20 hover:border-[#D4AF37]/60"
               >
                 {/* Image */}
                 <div
@@ -83,32 +124,39 @@ export default function CategoryGrid({ onSelectCategory, onShowToast }: Category
                 />
 
                 {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C16]/98 via-[#0A1C16]/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
-                {/* SAVE ♥ BADGE MATCHING MOCKUP (TOP RIGHT) */}
-                <button
-                  onClick={(e) => toggleSave(e, cat.id, cat.title)}
-                  className="absolute top-4 right-4 z-20 flex items-center gap-1 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-white hover:scale-105 transition-all border border-white/20"
-                  title="Save to wishlist"
-                >
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-200">
-                    SAVE
+                {/* TOP TAG & SAVE BADGE */}
+                <div className="absolute top-4 inset-x-4 z-20 flex items-center justify-between">
+                  <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#D4AF37] bg-[#0A1C16]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                    {cat.tag}
                   </span>
-                  <Heart
-                    className={`w-3.5 h-3.5 transition-colors ${
-                      isSaved ? "fill-red-600 text-red-600 animate-pulse" : "text-white"
-                    }`}
-                  />
-                </button>
 
-                {/* TITLE LABEL CENTERED AT BOTTOM MATCHING MOCKUP */}
-                <div className="absolute bottom-6 inset-x-4 text-center z-10">
-                  <h3 className="text-lg font-black text-white tracking-widest uppercase font-sans drop-shadow-md group-hover:text-red-500 transition-colors">
-                    {cat.title}
+                  <button
+                    onClick={(e) => toggleSave(e, cat.id, cat.title)}
+                    className="flex items-center gap-1 bg-[#0A1C16]/85 backdrop-blur-md px-3 py-1 rounded-full text-white hover:scale-105 transition-all border border-[#D4AF37]/30 shadow-md"
+                    title="Save to wishlist"
+                  >
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#EAF2EC]">
+                      SAVE
+                    </span>
+                    <Heart
+                      className={`w-3.5 h-3.5 transition-colors ${
+                        isSaved ? "fill-[#9E382A] text-[#9E382A] animate-pulse" : "text-white"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* TITLE LABEL CENTERED AT BOTTOM */}
+                <div className="absolute bottom-6 inset-x-5 text-left z-10">
+                  <span className="text-[10px] text-[#D2E3D8] font-mono tracking-wider block mb-1">
+                    {cat.itemCount}
+                  </span>
+                  <h3 className="text-xl font-black text-white tracking-wider uppercase font-sans drop-shadow-md group-hover:text-[#D4AF37] transition-colors flex items-center justify-between">
+                    <span>{cat.title}</span>
+                    <ArrowRight className="w-4 h-4 text-[#D4AF37] transform group-hover:translate-x-1.5 transition-transform" />
                   </h3>
-                  <span className="text-[10px] text-neutral-400 font-medium tracking-wider mt-0.5 block opacity-0 group-hover:opacity-100 transition-opacity">
-                    {cat.itemCount} &rarr;
-                  </span>
                 </div>
               </div>
             );
@@ -119,3 +167,4 @@ export default function CategoryGrid({ onSelectCategory, onShowToast }: Category
     </section>
   );
 }
+

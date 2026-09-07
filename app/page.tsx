@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import Header from "@/components/Header";
 import CinematicHero from "@/components/CinematicHero";
-import CategoryQuickBar from "@/components/CategoryQuickBar";
-import StarbucksSplitGrid from "@/components/StarbucksSplitGrid";
-import CategoryGrid from "@/components/CategoryGrid";
+import TransformationSplitSlider from "@/components/TransformationSplitSlider";
+import CostEstimator from "@/components/CostEstimator";
+import ArchitecturalShowcase from "@/components/ArchitecturalShowcase";
+import CuratedPortfolio from "@/components/CuratedPortfolio";
 import ServicesSection from "@/components/ServicesSection";
 import SearchModal from "@/components/SearchModal";
 import ConsultationModal from "@/components/ConsultationModal";
@@ -47,11 +47,11 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-gray-900 font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-[#121110] font-sans antialiased selection:bg-[#C8A265]/30 selection:text-[#121110]">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-black text-white px-5 py-3.5 rounded-lg shadow-2xl border border-neutral-700 animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <CheckCircle2 className="w-5 h-5 text-red-500 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#121110] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-[#EAE7E1] animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <CheckCircle2 className="w-5 h-5 text-[#C8A265] shrink-0" />
           <span className="text-sm font-medium">{toastMessage}</span>
         </div>
       )}
@@ -68,103 +68,122 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="flex-1">
-        {/* Full-Bleed Cinematic Hero (Starts at Top 0, covering header space) */}
+        {/* Full-Bleed Cinematic Hero with 4 photorealistic architectural suites */}
         <CinematicHero
           onOpenConsultation={handleOpenConsultation}
           onHeroLoaded={() => {
-            setTimeout(() => setIsNavRevealed(true), 500);
+            setTimeout(() => setIsNavRevealed(true), 300);
           }}
         />
 
-        {/* Floating Category Quick Bar (Interior, Exterior, Curtains, Name Boards, Modular Kitchen, Smart Automation) */}
-        <CategoryQuickBar
-          onSelectCategory={(catName) => {
-            handleOpenConsultation(catName);
-          }}
-        />
-
-        {/* Starbucks Style Split Grid Block Sections */}
-        <StarbucksSplitGrid
+        {/* Interactive Before & After Transformation Slider (Left Unfurnished vs Right Furnished) */}
+        <TransformationSplitSlider
           onOpenConsultation={handleOpenConsultation}
         />
 
-        {/* Shop By Category Grid */}
-        <CategoryGrid
-          onSelectCategory={(catName) => {
-            showToast(`Filtered by ${catName}`);
+        {/* Interactive 3D Spatial Cost & Style Estimator */}
+        <CostEstimator
+          onOpenConsultation={handleOpenConsultation}
+        />
+
+        {/* Joinery & Architectural Standards Showcase (CNC precision, Ranjith Parameswaran, Smart Theatres) */}
+        <ArchitecturalShowcase
+          onOpenConsultation={handleOpenConsultation}
+        />
+
+        {/* Curated Architectural Lookbook & Signature Residences in Chennai */}
+        <CuratedPortfolio
+          onSelectProject={(projName) => {
+            handleOpenConsultation(projName);
           }}
           onShowToast={showToast}
         />
 
-        {/* Interior Services Section */}
+        {/* 4-Step Architectural Ritual & 9 Detailed Disciplines */}
         <ServicesSection
           onSelectService={(serviceName) => handleOpenConsultation(serviceName)}
         />
       </main>
 
       {/* Footer */}
-      <footer className="bg-black text-neutral-400 py-16 border-t border-neutral-800">
+      <footer id="contact" className="bg-[#181513] text-[#EBE5DA]/85 py-16 border-t border-[#2D2723]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#2D2723]">
             <div>
               <a href="#" className="inline-block mb-4">
                 <img
                   src="/images/logo_light.png"
                   alt="Nüform - Interior Designs & Constructions"
-                  className="h-28 sm:h-36 md:h-48 lg:h-56 xl:h-64 w-auto object-contain drop-shadow-lg"
+                  className="h-28 sm:h-36 md:h-44 w-auto object-contain drop-shadow-lg"
                 />
               </a>
-              <p className="text-xs leading-relaxed text-neutral-400">
-                Premium luxury interior design, bespoke architecture, and modular living solutions built to inspire beyond the surface.
+              <p className="text-xs leading-relaxed text-[#DED6C9]/80">
+                End-to-end interior architecture, exterior facade engineering & custom blinds in Chennai. Built to inspire beyond the surface.
               </p>
+              <div className="mt-4 text-xs font-semibold text-[#C8A265]">
+                Lead Architect: Ranjith Parameswaran
+              </div>
             </div>
 
             <div>
               <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Quick Links
+                Specializations
               </h4>
-              <ul className="space-y-2.5 text-xs">
-                <li><a href="#residential" className="hover:text-white transition-colors">Residential Interiors</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">Modular Kitchens</a></li>
-                <li><a href="#projects" className="hover:text-white transition-colors">Featured Projects</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">Smart Home Automation</a></li>
+              <ul className="space-y-2.5 text-xs text-[#DED6C9]/85">
+                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Modular Kitchens & TV Panelling</a></li>
+                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Toughened Glass & Aluminium</a></li>
+                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">ACP Cladding & Facades</a></li>
+                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Motorized Blinds & Drapery</a></li>
+                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Home Theatres & False Ceilings</a></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Services
+                Contact & Studio
               </h4>
-              <ul className="space-y-2.5 text-xs">
-                <li><a href="#services" className="hover:text-white transition-colors">Bedroom & Wardrobes</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">Home Theatre & Acoustic Paneling</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">False Ceiling & Track Lighting</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">Balcony & Decking</a></li>
+              <ul className="space-y-3 text-xs text-[#EBE5DA]/90">
+                <li className="flex items-start gap-2">
+                  <span className="text-[#C8A265] font-bold">📍</span>
+                  <span>No.62, A-Block, 11th Street, 2nd Avenue, Anna Nagar, Chennai - 600102.</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-[#C8A265] font-bold">📞</span>
+                  <a href="tel:+919361915774" className="hover:text-white transition-colors">+91 93619 15774</a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-[#C8A265] font-bold">✉️</span>
+                  <a href="mailto:info@nuforminteriors.com" className="hover:text-white transition-colors">info@nuforminteriors.com</a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-[#C8A265] font-bold">🌐</span>
+                  <a href="https://www.nuforminteriors.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">www.nuforminteriors.com</a>
+                </li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Consultation
+                Design Consultation
               </h4>
-              <p className="text-xs leading-relaxed text-neutral-400 mb-4">
-                Book a free 3D design consultation with our experienced interior architects today.
+              <p className="text-xs leading-relaxed text-[#DED6C9]/80 mb-4">
+                Book a free 45-minute 3D design consultation with our interior architects and facade engineers.
               </p>
               <button
                 onClick={() => handleOpenConsultation()}
-                className="w-full bg-[#e50914] text-white py-3 text-xs font-bold uppercase tracking-widest hover:bg-red-700 transition-colors rounded-sm"
+                className="w-full bg-gradient-to-r from-[#A85A32] to-[#8F4824] text-white py-3.5 text-xs font-bold uppercase tracking-widest hover:from-[#BD6B3D] hover:to-[#A85A32] transition-all rounded-xl shadow-lg shadow-black/40 cursor-pointer border border-[#C8A265]/30"
               >
                 BOOK FREE CONSULTATION
               </button>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-500 gap-4">
-            <p>&copy; {new Date().getFullYear()} NUFORM Architectural & Interior Design. All rights reserved.</p>
+          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-[#DED6C9]/50 gap-4">
+            <p>&copy; {new Date().getFullYear()} Nüform Interior Designs & Constructions. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Contact Us</a>
+              <a href="#" className="hover:text-[#C8A265] transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-[#C8A265] transition-colors">Terms of Service</a>
+              <a href="#contact" className="hover:text-[#C8A265] transition-colors">Anna Nagar Studio</a>
             </div>
           </div>
         </div>

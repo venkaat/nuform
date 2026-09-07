@@ -1,148 +1,227 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
-  Bed,
   ChefHat,
-  Columns,
   Tv,
-  Film,
-  Lightbulb,
-  Sparkles,
-  Baby,
   Sun,
+  Lightbulb,
+  Film,
+  Maximize2,
+  Hammer,
+  Building2,
+  Columns,
+  Sparkles,
+  Layers,
+  Sliders,
   ArrowRight,
+  Scan,
+  Palette,
+  Key,
+  CheckCircle2
 } from "lucide-react";
+import { CLIENT_SERVICES, ServiceItem } from "@/lib/servicesData";
+
+export const DETAILED_SERVICES = CLIENT_SERVICES;
 
 interface ServicesSectionProps {
   onSelectService: (serviceName: string) => void;
 }
 
-export const DETAILED_SERVICES = [
+const SERVICE_ICONS: Record<string, React.ElementType> = {
+  "modular-kitchen": ChefHat,
+  "tv-unit-wall-panelling": Tv,
+  "balcony-sitout": Sun,
+  "false-ceiling-lighting": Lightbulb,
+  "home-theatre": Film,
+  "toughened-glass": Maximize2,
+  "aluminium-fabrication": Hammer,
+  "acp-cladding": Building2,
+  "structural-glazing": Columns,
+  "sign-boards": Sparkles,
+  "exterior-roofing": Layers,
+  "blinds-and-curtains": Sliders,
+};
+
+const RITUAL_STEPS = [
   {
-    id: "bedroom",
-    title: "Bedroom Interiors",
-    icon: Bed,
-    desc: "Bespoke master suites, padded headboards, mood lighting, and ergonomic space layouts.",
-    image: "/images/hero_living_room.jpg",
-    tag: "POPULAR",
+    number: "01",
+    title: "Spatial Scan & 3D Walkthrough",
+    desc: "Laser precision site measurement, lifestyle consultation & photorealistic 3D virtual preview.",
+    icon: Scan,
+    highlight: "Zero Guesswork",
   },
   {
-    id: "kitchen",
-    title: "Modular Kitchen Design",
-    icon: ChefHat,
-    desc: "High-gloss acrylic, soft-close hardware, quartz countertops & kitchen islands.",
-    image: "/images/cat_kitchen.jpg",
-    tag: "FEATURED",
+    number: "02",
+    title: "Sensory Material Curation",
+    desc: "Tactile touch-and-feel of teak veneers, Calacatta quartz slabs, and luxury drapery fabrics.",
+    icon: Palette,
+    highlight: "Curated Swatches",
   },
   {
-    id: "wardrobe",
-    title: "Wardrobe & Storage Solutions",
-    icon: Columns,
-    desc: "Custom sliding glass wardrobes, walk-in closets, and concealed organizers.",
-    image: "/images/cat_workspace.jpg",
-    tag: "CUSTOM",
+    number: "03",
+    title: "Precision Modular Crafting",
+    desc: "Factory-engineered joinery with German Blum hardware and anti-termite marine plywood.",
+    icon: Hammer,
+    highlight: "10-Year Warranty",
   },
   {
-    id: "tv-unit",
-    title: "TV Unit & Wall Paneling",
-    icon: Tv,
-    desc: "Marble wall paneling, acoustic louvers, floating media consoles & LED backlighting.",
-    image: "/images/urban_loft.jpg",
-    tag: "MODERN",
-  },
-  {
-    id: "theatre",
-    title: "Home Theatre Design & Setup",
-    icon: Film,
-    desc: "Acoustic wall padding, 4K projector setups, surround sound & motorized recliners.",
-    image: "/images/smart_home.jpg",
-    tag: "LUXURY",
-  },
-  {
-    id: "ceiling",
-    title: "False Ceiling & Lighting Design",
-    icon: Lightbulb,
-    desc: "Gypsum cove false ceiling, magnetic tracking lights, and ambient smart LEDs.",
-    image: "/images/cat_bathroom.jpg",
-    tag: "LIGHTING",
-  },
-  {
-    id: "pooja",
-    title: "Pooja Room Interiors",
-    icon: Sparkles,
-    desc: "Sacred CNC carved wooden mandir units, marble backdrops & traditional bells.",
-    image: "/images/cat_kitchen.jpg",
-    tag: "SACRED",
-  },
-  {
-    id: "kids",
-    title: "Kids Room Design",
-    icon: Baby,
-    desc: "Playful bunk beds, ergonomic study desks, safe round-corner furniture & vibrant decor.",
-    image: "/images/cat_workspace.jpg",
-    tag: "CREATIVE",
-  },
-  {
-    id: "balcony",
-    title: "Balcony & Sit-out Décor",
-    icon: Sun,
-    desc: "Teak deck tile flooring, artificial vertical gardens, outdoor swing & lounge seating.",
-    image: "/images/cat_outdoor.jpg",
-    tag: "OUTDOOR",
+    number: "04",
+    title: "Turnkey Handover & Styling",
+    desc: "Dust-free on-site installation, smart automation pairing, and deep clean ready for living.",
+    icon: Key,
+    highlight: "45-Day Timeline",
   },
 ];
 
 export default function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const [activeTab, setActiveTab] = useState<"all" | "interior" | "exterior" | "curtains">("all");
+  const [activeStep, setActiveStep] = useState(0);
+
+  const filteredServices =
+    activeTab === "all"
+      ? CLIENT_SERVICES
+      : CLIENT_SERVICES.filter((s) => s.category === activeTab);
+
   return (
-    <section id="services" className="py-20 bg-neutral-900 text-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-24 bg-white text-[#121110] relative overflow-hidden border-t border-[#EAE7E1]">
+      {/* Background Decorative Radial Glows */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#C8A265]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#A85A32]/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* SECTION TITLE */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-red-500 text-xs font-bold uppercase tracking-widest block mb-2">
-            WHAT WE DO
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white font-sans">
-            FEATURED INTERIOR SERVICES
-          </h2>
-          <p className="text-neutral-400 text-sm mt-3 leading-relaxed">
-            Turn your space into an architectural masterpiece with Nuform’s end-to-end custom interior design and construction services.
-          </p>
-          <div className="w-16 h-1 bg-red-600 mx-auto mt-4" />
+        {/* THE NUFORM RITUAL (PROCESS SECTION) */}
+        <div id="ritual" className="mb-24">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#A85A32] block mb-2">
+              THE 4-STEP METHODOLOGY
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#121110] font-sans">
+              The Nuform Architectural Ritual
+            </h2>
+            <p className="text-[#66615B] text-sm mt-3 leading-relaxed font-medium">
+              Every home & commercial project follows our disciplined four-phase sensory execution pipeline for complete peace of mind.
+            </p>
+            <div className="w-16 h-1 bg-gradient-to-r from-[#121110] via-[#C8A265] to-[#A85A32] mx-auto mt-4 rounded-full" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {RITUAL_STEPS.map((step, idx) => {
+              const StepIcon = step.icon;
+              const isSelected = activeStep === idx;
+              return (
+                <div
+                  key={step.number}
+                  onClick={() => setActiveStep(idx)}
+                  className={`p-6 rounded-3xl transition-all duration-300 cursor-pointer border relative overflow-hidden flex flex-col justify-between ${
+                    isSelected
+                      ? "bg-white border-2 border-[#121110] shadow-lg scale-105 ring-1 ring-[#121110]"
+                      : "bg-[#FAFAF8] border-[#EAE7E1] hover:border-[#121110]/30 hover:bg-white shadow-xs"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-2xl font-black font-mono text-[#A85A32]">
+                        {step.number}
+                      </span>
+                      <div className="w-10 h-10 rounded-xl bg-white border border-[#EAE7E1] flex items-center justify-center text-[#121110] shadow-xs">
+                        <StepIcon className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <span className="inline-block text-[9px] font-bold uppercase tracking-widest text-[#121110] bg-white px-2.5 py-1 rounded-full mb-3 border border-[#EAE7E1] shadow-xs">
+                      {step.highlight}
+                    </span>
+
+                    <h3 className="text-base font-bold text-[#121110] mb-2 leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-[#66615B] leading-relaxed font-normal">
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-3 border-t border-[#EAE7E1] flex items-center gap-1.5 text-[11px] font-bold text-[#A85A32]">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Phase Guaranteed</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* 9 SERVICES GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {DETAILED_SERVICES.map((service) => {
-            const IconComp = service.icon;
+        {/* SECTION TITLE FOR SERVICES */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#A85A32] block mb-2">
+            ARCHITECTURAL & INTERIOR DISCIPLINES
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-[#121110] font-sans">
+            Comprehensive Services
+          </h2>
+          <p className="text-[#66615B] text-sm mt-3 leading-relaxed font-medium">
+            End-to-end turnkey interior, exterior facade engineering, and custom blinds crafted with precision in Chennai.
+          </p>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#121110] via-[#C8A265] to-[#A85A32] mx-auto mt-4 rounded-full shadow-xs" />
+        </div>
+
+        {/* CATEGORY FILTER TABS (Interior, Exterior, Curtains/Blinds) */}
+        <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-12">
+          {[
+            { id: "all", label: "All Disciplines (12)" },
+            { id: "interior", label: "Interior Architecture (7)" },
+            { id: "exterior", label: "Exterior Facade (4)" },
+            { id: "curtains", label: "Curtains & Blinds" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                activeTab === tab.id
+                  ? "bg-[#121110] text-white shadow-md scale-105"
+                  : "bg-[#FAFAF8] text-[#66615B] border border-[#EAE7E1] hover:text-[#121110] hover:border-[#121110]/30 shadow-xs"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* SERVICES GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {filteredServices.map((service) => {
+            const IconComp = SERVICE_ICONS[service.id] || Sparkles;
             return (
               <div
                 key={service.id}
                 onClick={() => onSelectService(service.title)}
-                className="bg-neutral-800/80 border border-neutral-700/60 rounded-xl p-6 hover:border-red-600 transition-all duration-300 group cursor-pointer hover:shadow-2xl hover:shadow-red-900/10 flex flex-col justify-between"
+                className="bg-[#FAFAF8] border border-[#EAE7E1] rounded-3xl p-6.5 hover:border-[#A85A32]/60 hover:bg-white transition-all duration-300 group cursor-pointer hover:shadow-xl flex flex-col justify-between hover:-translate-y-1.5"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-red-600/10 border border-red-600/30 flex items-center justify-center text-red-500 group-hover:bg-red-600 group-hover:text-white transition-all">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#EAE7E1] flex items-center justify-center text-[#121110] group-hover:bg-[#121110] group-hover:text-white transition-all shadow-xs group-hover:scale-105">
                       <IconComp className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 bg-neutral-700/50 px-2.5 py-1 rounded">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#A85A32] bg-white border border-[#EAE7E1] px-3 py-1 rounded-full shadow-xs">
                       {service.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white group-hover:text-red-500 transition-colors mb-2">
+                  <span className="text-[10px] text-[#66615B] uppercase tracking-widest font-semibold block mb-1">
+                    {service.categoryLabel}
+                  </span>
+                  <h3 className="text-lg font-bold text-[#121110] group-hover:text-[#A85A32] transition-colors mb-2">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-neutral-400 leading-relaxed font-normal">
-                    {service.desc}
+                  <p className="text-xs text-[#66615B] leading-relaxed font-normal">
+                    {service.fullDesc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-neutral-700/50 flex items-center justify-between text-xs font-bold text-neutral-300 group-hover:text-white">
-                  <span>BOOK THIS SERVICE</span>
-                  <ArrowRight className="w-4 h-4 text-red-500 transform group-hover:translate-x-1 transition-transform" />
+                <div className="mt-6 pt-4 border-t border-[#EAE7E1] flex items-center justify-between text-xs font-bold text-[#121110] group-hover:text-[#A85A32]">
+                  <span className="tracking-wider uppercase text-[11px]">BOOK THIS SERVICE</span>
+                  <ArrowRight className="w-4 h-4 text-[#A85A32] transform group-hover:translate-x-1.5 transition-transform" />
                 </div>
               </div>
             );

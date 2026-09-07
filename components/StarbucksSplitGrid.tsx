@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, Award } from "lucide-react";
 
 interface StarbucksSplitGridProps {
   onOpenConsultation: (serviceOrDesigner?: string) => void;
@@ -8,151 +9,176 @@ interface StarbucksSplitGridProps {
 
 export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSplitGridProps) {
   return (
-    <section className="w-full space-y-8 py-8 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+    <section id="projects" className="w-full space-y-12 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       
-      {/* ROW 1: FORM. FUNCTION. LUXURY. (Image Left, Warm Cream Right) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-sm shadow-sm min-h-[460px] lg:min-h-[520px]">
-        {/* Left: Image */}
-        <div className="relative min-h-[300px] md:min-h-full w-full bg-neutral-900">
+      {/* SECTION HEADER */}
+      <div className="text-center max-w-3xl mx-auto">
+        <span className="text-[10px] font-extrabold tracking-[0.25em] text-[#D4AF37] uppercase block mb-2">
+          THE SPATIAL PORTFOLIO
+        </span>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#102820] font-sans uppercase">
+          Curated Architectural Living
+        </h2>
+        <p className="mt-3 text-sm text-[#183B30] leading-relaxed">
+          Each residence is treated as an organic sculpture—harmonizing natural lighting, tactile teak woodwork, and bespoke ergonomics.
+        </p>
+        <div className="w-16 h-1 bg-gradient-to-r from-[#102820] via-[#D4AF37] to-[#2D5E4D] mx-auto mt-4 rounded-full" />
+      </div>
+
+      {/* ROW 1: FORM. FUNCTION. LUXURY. */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl shadow-xl border border-[#102820]/10 bg-white">
+        {/* Left: Image (7 cols) */}
+        <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 overflow-hidden group">
           <img
             src="/images/hero_living_room.jpg"
             alt="Luxury Living Room Interior"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
+          <div className="absolute top-4 left-4 z-10 bg-[#0A1C16]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider">
+            01 / RESIDENTIAL SANCTUARY
+          </div>
         </div>
 
-        {/* Right: Text Block (Warm Cream bg-[#f8f5f0]) */}
-        <div className="bg-[#f8f5f0] text-gray-900 flex flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-sans text-[#2d2926] leading-tight mb-4">
-            Form. Function. Luxury.
-          </h2>
-          <p className="text-base sm:text-lg text-[#4a4540] max-w-md leading-relaxed mb-8">
-            Our luxury architectural and interior design transformations are officially here. Elevate your living room, master suites, and custom modular spaces.
+        {/* Right: Text Block (5 cols) */}
+        <div className="lg:col-span-5 bg-[#EAF2EC] text-[#102820] flex flex-col justify-center p-8 sm:p-12 lg:p-14">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#102820]" />
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2D5E4D]">
+              BESPOKE LIVING
+            </span>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight font-sans text-[#102820] leading-tight mb-4">
+            Form. Function. Pure Serenity.
+          </h3>
+
+          <p className="text-sm text-[#183B30] leading-relaxed mb-6 font-medium">
+            Turnkey architectural transformations that marry airy open layouts with handcrafted joinery, custom seating, and concealed storage.
           </p>
-          <button
-            onClick={() => onOpenConsultation("Living Room Interiors")}
-            className="bg-[#1e392a] hover:bg-[#14261c] text-white font-bold text-sm px-7 py-3 rounded-full transition-all transform hover:scale-105 shadow-sm"
-          >
-            Explore Living Rooms
-          </button>
+
+          <div className="space-y-2 mb-8 text-xs text-[#102820] font-semibold">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#2D5E4D]" />
+              <span>Full 3D Spatial Walkthrough Before Execution</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#2D5E4D]" />
+              <span>Premium Solid Teak & Marine Plywood Integrity</span>
+            </div>
+          </div>
+
+          <div>
+            <button
+              onClick={() => onOpenConsultation("Living Room Interiors")}
+              className="bg-[#102820] hover:bg-[#0A1C16] text-white font-extrabold text-xs px-8 py-3.5 rounded-full transition-all transform hover:scale-105 shadow-md flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            >
+              <span>Explore Living Spaces</span>
+              <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ROW 2: REVERSED (Sage Green Left, Ranjith Lead Designer Image Right) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-sm shadow-sm min-h-[460px] lg:min-h-[520px]">
-        {/* Left: Text Block (Sage Green bg-[#d4e2d4]) */}
-        <div className="bg-[#d4e2d4] text-[#1e392a] flex flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16 order-2 md:order-1">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#2c533e] mb-2">
-            MEET RANJITH, LEAD DESIGNER
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-sans text-[#1e392a] leading-tight mb-4">
-            Free 3D Design Preview? Yes, please.
-          </h2>
-          <p className="text-base sm:text-lg text-[#2c533e] max-w-md leading-relaxed mb-8">
-            Experience an interactive 3D walkthrough of your home before execution. Get expert space planning and custom material samples tailored for your dream home.
+      {/* ROW 2: MEET RANJITH PARAMESWARAN (LEAD DESIGNER) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl shadow-xl border border-[#102820]/10 bg-white">
+        {/* Left: Text Block (5 cols) */}
+        <div className="lg:col-span-5 bg-[#D2E3D8] text-[#102820] flex flex-col justify-center p-8 sm:p-12 lg:p-14 order-2 lg:order-1">
+          <div className="inline-flex items-center gap-2 bg-[#102820] text-[#D4AF37] text-[10px] font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4 self-start shadow-xs">
+            <Award className="w-3.5 h-3.5" />
+            <span>LEAD ARCHITECT · RANJITH PARAMESWARAN</span>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight font-sans text-[#102820] leading-tight mb-4">
+            Free 3D Architectural Preview.
+          </h3>
+
+          <p className="text-sm text-[#183B30] leading-relaxed mb-6 font-medium">
+            “True luxury in design isn’t about excess; it’s about finding the perfect harmony of light, proportion, and honest materials tailored to your family.”
           </p>
-          <button
-            onClick={() => onOpenConsultation("Ranjith - Lead Designer")}
-            className="border-2 border-[#1e392a] text-[#1e392a] hover:bg-[#1e392a] hover:text-white font-bold text-sm px-7 py-3 rounded-full transition-all transform hover:scale-105"
-          >
-            Book Free Consultation
-          </button>
+
+          <div className="border-l-2 border-[#102820]/30 pl-4 py-1 mb-8 text-xs text-[#102820]/80 italic">
+            Over 150+ bespoke luxury homes, penthouses & boutique commercial suites designed across Tamil Nadu.
+          </div>
+
+          <div>
+            <button
+              onClick={() => onOpenConsultation("Ranjith - Lead Designer")}
+              className="border-2 border-[#102820] text-[#102820] hover:bg-[#102820] hover:text-white font-extrabold text-xs px-8 py-3.5 rounded-full transition-all transform hover:scale-105 shadow-xs flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            >
+              <span>Schedule With Ranjith</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Right: Image (Ranjith Lead Designer) */}
-        <div className="relative min-h-[320px] md:min-h-full w-full bg-neutral-900 order-1 md:order-2">
+        {/* Right: Image (7 cols) */}
+        <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 order-1 lg:order-2 overflow-hidden group">
           <img
             src="/images/ranjith_lead_designer.jpg"
             alt="Ranjith Lead Designer"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
+          <div className="absolute top-4 right-4 z-10 bg-[#0A1C16]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider">
+            02 / EXPERT ARCHITECT
+          </div>
         </div>
       </div>
 
-      {/* ROW 3: ERGONOMIC MODULAR KITCHENS (Image Left, Soft Beige Right) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-sm shadow-sm min-h-[460px] lg:min-h-[520px]">
-        {/* Left: Image */}
-        <div className="relative min-h-[300px] md:min-h-full w-full bg-neutral-900">
-          <img
-            src="/images/cat_kitchen.jpg"
-            alt="Modular Kitchen Design"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-
-        {/* Right: Text Block (Soft Terracotta Cream bg-[#f4ebe1]) */}
-        <div className="bg-[#f4ebe1] text-gray-900 flex flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-sans text-[#332a24] leading-tight mb-4">
-            Ergonomic Modular Kitchens.
-          </h2>
-          <p className="text-base sm:text-lg text-[#54473e] max-w-md leading-relaxed mb-8">
-            Engineered for modern Indian culinary spaces. Premium acrylic finishes, quartz waterfall islands, and German soft-close hardware.
-          </p>
-          <button
-            onClick={() => onOpenConsultation("Modular Kitchen Design")}
-            className="bg-black hover:bg-neutral-800 text-white font-bold text-sm px-7 py-3 rounded-full transition-all transform hover:scale-105 shadow-sm"
-          >
-            View Kitchen Designs
-          </button>
-        </div>
-      </div>
-
-      {/* ROW 4: REVERSED (Dark Luxury Green Left, Smart Home Image Right) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-sm shadow-sm min-h-[460px] lg:min-h-[520px]">
-        {/* Left: Text Block (Dark Luxury Green bg-[#1e2321]) */}
-        <div className="bg-[#1e2321] text-white flex flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16 order-2 md:order-1">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-sans text-white leading-tight mb-4">
-            Smart Living & Acoustic Theatres.
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-300 max-w-md leading-relaxed mb-8">
-            Integrated magnetic track lighting, motorized acoustic louvers, smart home tech automation, and immersive cinema seating.
-          </p>
-          <button
-            onClick={() => onOpenConsultation("Home Theatre Design & Setup")}
-            className="bg-white hover:bg-neutral-100 text-black font-bold text-sm px-7 py-3 rounded-full transition-all transform hover:scale-105 shadow-sm"
-          >
-            Explore Smart Tech
-          </button>
-        </div>
-
-        {/* Right: Image (Smart Home) */}
-        <div className="relative min-h-[300px] md:min-h-full w-full bg-neutral-900 order-1 md:order-2">
+      {/* ROW 3: SMART LIVING & ACOUSTIC THEATRES */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl shadow-xl border border-[#D4AF37]/25 bg-[#0A1C16]">
+        {/* Left: Image (7 cols) */}
+        <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 overflow-hidden group">
           <img
             src="/images/smart_home.jpg"
-            alt="Smart Home Automation"
-            className="absolute inset-0 w-full h-full object-cover"
+            alt="Smart Home Automation and Mini Theatre"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-        </div>
-      </div>
-
-      {/* ROW 5: BESPOKE WARDROBES (Image Left, Warm Stone Right) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-sm shadow-sm min-h-[460px] lg:min-h-[520px]">
-        {/* Left: Image */}
-        <div className="relative min-h-[300px] md:min-h-full w-full bg-neutral-900">
-          <img
-            src="/images/urban_loft.jpg"
-            alt="Urban Loft & Wardrobes"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          <div className="absolute top-4 left-4 z-10 bg-[#0A1C16]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider">
+            03 / CINEMATIC & AUTOMATION
+          </div>
         </div>
 
-        {/* Right: Text Block (Warm Stone bg-[#e6dfd5]) */}
-        <div className="bg-[#e6dfd5] text-gray-900 flex flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-sans text-[#2b2724] leading-tight mb-4">
-            Bespoke Wardrobes & Storage.
-          </h2>
-          <p className="text-base sm:text-lg text-[#4a443f] max-w-md leading-relaxed mb-8">
-            Walk-in closets, sliding tinted glass wardrobe doors, concealed vanity compartments, and optimized space organization.
+        {/* Right: Text Block (5 cols) */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#102820] to-[#0A1C16] text-white flex flex-col justify-center p-8 sm:p-12 lg:p-14">
+          <div className="flex items-center gap-2 mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#D4AF37]">
+              SMART HOMES & ACOUSTICS
+            </span>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight font-sans text-white leading-tight mb-4">
+            Smart Theatres & Ambient Light.
+          </h3>
+
+          <p className="text-sm text-[#EAF2EC]/85 leading-relaxed mb-6 font-normal">
+            Calibrated acoustic wall louvers, motorized shades, recessed magnetic track lighting, and 4K cinema projection designed for unforgettable evenings.
           </p>
-          <button
-            onClick={() => onOpenConsultation("Wardrobe & Storage Solutions")}
-            className="bg-[#1e392a] hover:bg-[#14261c] text-white font-bold text-sm px-7 py-3 rounded-full transition-all transform hover:scale-105 shadow-sm"
-          >
-            Discover Wardrobes
-          </button>
+
+          <div className="space-y-2 mb-8 text-xs text-[#D2E3D8] font-medium">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+              <span>Dolby Atmos Acoustic Insulation & Wall Drapes</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+              <span>Smart Phone & Voice-Controlled Scene Automation</span>
+            </div>
+          </div>
+
+          <div>
+            <button
+              onClick={() => onOpenConsultation("Home Theatre Design & Setup")}
+              className="bg-[#D4AF37] hover:bg-[#E5BE4A] text-[#0A1C16] font-black text-xs px-8 py-3.5 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-[#D4AF37]/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            >
+              <span>Explore Smart Theatres</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
 
     </section>
   );
 }
+

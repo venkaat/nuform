@@ -83,44 +83,55 @@ export const QUICK_CATEGORIES = [
 
 export default function CategoryQuickBar({ onSelectCategory }: CategoryQuickBarProps) {
   return (
-    <div className="relative z-30 w-full -mt-16 sm:-mt-20 md:-mt-24 mb-16 pointer-events-auto">
-      {/* Full Width Luxury Bar with Gold & Crimson Gradient Theme */}
-      <div className="w-full bg-gradient-to-r from-neutral-950 via-zinc-900 to-neutral-950 backdrop-blur-2xl border-y border-amber-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] py-8 px-4 sm:px-8 lg:px-12 relative overflow-hidden">
-        
-        {/* Decorative Top Glowing Amber-Red Gradient Line */}
-        <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-red-600 via-amber-400 to-yellow-500 shadow-[0_0_15px_rgba(245,158,11,0.8)]" />
+    <div id="materials" className="relative z-30 w-full -mt-10 sm:-mt-12 md:-mt-14 mb-20 pointer-events-auto">
+      {/* Full Width Luxury Bar with Deep Matcha & Gold Theme */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full bg-[#0A1C16]/95 backdrop-blur-3xl border border-[#D4AF37]/25 rounded-3xl shadow-[0_25px_60px_rgba(10,28,22,0.9)] p-6 sm:p-8 relative overflow-hidden">
+          
+          {/* Subtle Top Indicator */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pb-6 border-b border-[#183B30] mb-6 text-center sm:text-left">
+            <div>
+              <span className="text-[10px] font-bold tracking-[0.2em] text-[#D4AF37] uppercase block">
+                CRAFT DISCIPLINES
+              </span>
+              <h3 className="text-lg font-bold text-white uppercase tracking-tight">
+                Architectural & Interior Specializations
+              </h3>
+            </div>
+            <span className="text-xs text-[#D2E3D8]/70 font-medium">
+              Bespoke Chennai Residential & Commercial
+            </span>
+          </div>
 
-        {/* Max Width Container Grid */}
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 sm:gap-6">
+          {/* 6 Category Cards Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
             {QUICK_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.title)}
-                className="flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-amber-500/60 transition-all duration-300 group cursor-pointer hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(245,158,11,0.3)] relative overflow-hidden"
+                className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl bg-[#102820]/70 hover:bg-[#183B30]/80 border border-[#D4AF37]/15 hover:border-[#D4AF37]/60 transition-all duration-300 group cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_15px_30px_rgba(10,28,22,0.7)] relative overflow-hidden text-center"
               >
                 {/* Subtle Hover Gradient Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-red-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#2D5E4D]/20 via-transparent to-[#D4AF37]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                {/* Prominent Large Icon Badge (Big Line-Art Icon) */}
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-red-600/20 border border-amber-500/40 text-amber-400 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-red-600 group-hover:text-white flex items-center justify-center transition-all duration-300 mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(245,158,11,0.6)] shrink-0">
+                {/* Prominent Large Icon Badge */}
+                <div className="p-3 rounded-2xl bg-[#0A1C16] border border-[#D4AF37]/20 text-[#629E85] group-hover:bg-[#183B30] group-hover:text-[#EAF2EC] flex items-center justify-center transition-all duration-300 mb-3 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] shrink-0">
                   {cat.icon}
                 </div>
 
                 {/* Bold Category Title */}
-                <span className="text-white font-black text-sm sm:text-base tracking-wider group-hover:text-amber-300 transition-colors text-center uppercase">
+                <span className="text-white font-extrabold text-xs sm:text-sm tracking-wider group-hover:text-[#D4AF37] transition-colors uppercase">
                   {cat.title}
                 </span>
 
                 {/* Concise Subtitle / Description */}
-                <span className="text-xs text-neutral-400 group-hover:text-neutral-200 mt-1 text-center font-medium line-clamp-1">
+                <span className="text-[10px] text-[#D2E3D8]/60 group-hover:text-[#EAF2EC] mt-1 font-medium line-clamp-1">
                   {cat.subtitle}
                 </span>
               </button>
             ))}
           </div>
         </div>
-
       </div>
     </div>
   );

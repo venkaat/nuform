@@ -2,20 +2,24 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
   Sparkles,
   ShieldCheck,
   Award,
-  Users,
-  Maximize2,
-  X,
-  Pause,
-  Play,
-  Layers,
   ArrowRight,
-  Eye
+  CheckCircle2,
+  MapPin,
+  Clock,
+  Home,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
+  Maximize2,
+  Minimize2,
+  Layers,
+  ChefHat,
+  Film,
+  Building2
 } from "lucide-react";
 
 interface CinematicHeroProps {
@@ -23,328 +27,308 @@ interface CinematicHeroProps {
   onHeroLoaded?: () => void;
 }
 
-const CINEMATIC_SLIDES = [
+interface DisciplineFeature {
+  id: string;
+  title: string;
+  tag: string;
+  desc: string;
+  icon: React.ElementType;
+}
+
+const DISCIPLINE_HIGHLIGHTS: DisciplineFeature[] = [
   {
-    id: 1,
-    image: "/images/cafe_dining_wide.jpg",
-    category: "COMMERCIAL ARCHITECTURE & CAFÉ SUITES",
-    title: "WARM ATMOSPHERE.\nBESPOKE LIVING.",
-    subtitle: "Custom terracotta arched architecture, plush orange booth seating, and hand-woven artisanal pendant lamps.",
-    cta: "Explore Commercial Interiors",
-    tag: "IGLOO CAFÉ SUITE",
-    spec: "Terracotta Arch & Woven Light Grid",
+    id: "interior",
+    title: "Monolithic Kitchen & Living",
+    tag: "INTERIOR WORKS",
+    desc: "German Blum Servo-Drive cabinetry, Italian Calacatta quartz islands & solid teak acoustic woodwork.",
+    icon: ChefHat,
   },
   {
-    id: 2,
-    image: "/images/cafe_lounge_niche.jpg",
-    category: "LOUNGE & AMBIENT ARCHES",
-    title: "BIOPHILIC RETREAT.\nCRAFTED DETAIL.",
-    subtitle: "Backlit architectural niches, cascading green vine walls, and ergonomic teak seating tailored for boutique dining.",
-    cta: "View Lounge Designs",
-    tag: "ILLUMINATED WALL ARCH",
-    spec: "Biophilic Vines & Backlit Motifs",
+    id: "theatre",
+    title: "Dolby Atmos Acoustic Cinema",
+    tag: "SMART THEATRES",
+    desc: "Calibrated micro-grooved acoustic louvers, starlight fiber ceilings & motorized nappa recliners.",
+    icon: Film,
   },
   {
-    id: 3,
-    image: "/images/cafe_ceiling_greenery.jpg",
-    category: "CEILING & LIGHTING ARCHITECTURE",
-    title: "SUSPENDED CANOPY.\nARTISANAL GLOW.",
-    subtitle: "Custom ceiling mesh grid with integrated biophilic greenery, recessed track spotlights, and warm rattan lamps.",
-    cta: "Explore Lighting Systems",
-    tag: "BIOPHILIC MESH SYSTEM",
-    spec: "Suspended Mesh & Rattan Pendants",
-  },
-  {
-    id: 4,
-    image: "/images/cafe_front_view.jpg",
-    category: "STAINLESS SERVICE SUITES",
-    title: "HIGH-PERFORMANCE.\nMODULAR COUNTERS.",
-    subtitle: "Sleek stainless steel service counters with integrated digital display menus and ambient cove LED strips.",
-    cta: "View Service Counters",
-    tag: "MODULAR KITCHEN GRADE",
-    spec: "Brushed Steel & Cove LED Strip",
-  },
-  {
-    id: 5,
-    image: "/images/cafe_window_bar.jpg",
-    category: "ALFRESCO GLASS FRONTAGE",
-    title: "PANORAMIC LIGHT.\nMODERN FINISHES.",
-    subtitle: "Seamless glass facade counters, copper metallic dome lamps, and high-contrast window bar seating.",
-    cta: "Explore Glass Frontages",
-    tag: "DAYLIGHT OPTIMIZED",
-    spec: "Polished Copper & Glass Counter",
+    id: "exterior",
+    title: "ACP Facades & Motorized Blinds",
+    tag: "EXTERIOR & SHADES",
+    desc: "PVDF facade cladding, structural glazing & Somfy motorized blackout architectural drapery.",
+    icon: Layers,
   },
 ];
 
 export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: CinematicHeroProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [progressKey, setProgressKey] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [isCinemaMode, setIsCinemaMode] = useState(false);
+  const [activeHighlightIndex, setActiveHighlightIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
 
-  // Trigger hero loaded signal
+  // Trigger fast-load callback
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (onHeroLoaded) onHeroLoaded();
-    }, 400);
-    return () => clearTimeout(timer);
+    if (onHeroLoaded) {
+      onHeroLoaded();
+    }
   }, [onHeroLoaded]);
 
-  // Auto slide cycle with pause/play control
+  // Ensure autoplay on mount
   useEffect(() => {
-    if (!isPlaying) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % CINEMATIC_SLIDES.length);
-      setProgressKey((prev) => prev + 1);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, [isPlaying]);
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        if (videoRef.current) {
+          videoRef.current.muted = true;
+          videoRef.current.play().catch(() => {});
+        }
+      });
+    }
+  }, []);
 
-  // Mouse Parallax movement handler
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setMousePos({ x, y });
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
   };
 
-  const handleMouseLeave = () => {
-    setMousePos({ x: 0, y: 0 });
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    const newMutedState = !isMuted;
+    videoRef.current.muted = newMutedState;
+    setIsMuted(newMutedState);
   };
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + CINEMATIC_SLIDES.length) % CINEMATIC_SLIDES.length);
-    setProgressKey((prev) => prev + 1);
+  const handleVideoCanPlay = () => {
+    setIsVideoLoaded(true);
   };
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % CINEMATIC_SLIDES.length);
-    setProgressKey((prev) => prev + 1);
-  };
-
-  const selectSlide = (index: number) => {
-    setCurrentIndex(index);
-    setProgressKey((prev) => prev + 1);
-  };
-
-  const currentSlide = CINEMATIC_SLIDES[currentIndex];
+  const currentHighlight = DISCIPLINE_HIGHLIGHTS[activeHighlightIndex];
 
   return (
     <section
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative w-full h-screen min-h-[100dvh] bg-black overflow-hidden select-none"
+      ref={heroRef}
+      id="hero"
+      className="relative w-full min-h-[94vh] lg:min-h-screen bg-[#FAFAF8] text-[#121110] overflow-hidden flex flex-col justify-between pt-24 sm:pt-28 pb-8"
     >
-      
-      {/* AUTOPLAY PROGRESS BAR AT TOP */}
-      {isPlaying && (
-        <div className="absolute top-0 left-0 right-0 z-40 h-1 bg-white/10 pointer-events-none">
-          <div
-            key={progressKey}
-            className="h-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 animate-[heroProgress_7s_linear_forwards]"
-          />
-        </div>
-      )}
+      {/* AMBIENT BACKGROUND GLOWS */}
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#C8A265]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-[#A85A32]/8 rounded-full blur-3xl pointer-events-none" />
 
-      {/* BACKGROUND SLIDES WITH KEN BURNS ZOOM & MOUSE PARALLAX EFFECT */}
-      {CINEMATIC_SLIDES.map((slide, idx) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-        >
-          {/* Parallax Layer: Background Image with Slow Ken Burns Zoom */}
-          <div
-            className={`w-full h-full bg-cover bg-center transition-transform duration-300 ease-out ${
-              idx === currentIndex ? "animate-ken-burns" : ""
-            }`}
-            style={{
-              backgroundImage: `url('${slide.image}')`,
-              transform: `translate3d(${mousePos.x * -20}px, ${mousePos.y * -20}px, 0px) scale(1.12)`,
-            }}
-          />
-
-          {/* Minimal Soft Backdrop Gradient - Keeps Images Bright & Details Fully Visible */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20 pointer-events-none" />
-        </div>
-      ))}
-
-      {/* TOP FANCY CATEGORY PILL SELECTOR */}
-      <div className="absolute top-[155px] left-1/2 -translate-x-1/2 z-30 hidden md:flex items-center gap-2 bg-black/60 backdrop-blur-xl border border-white/15 p-1.5 rounded-full shadow-2xl transition-all duration-500">
-        {CINEMATIC_SLIDES.map((slide, idx) => (
-          <button
-            key={slide.id}
-            onClick={() => selectSlide(idx)}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all uppercase tracking-wider cursor-pointer ${
-              idx === currentIndex
-                ? "bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-lg shadow-red-600/30 scale-105"
-                : "text-neutral-300 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            {slide.tag.split(" ")[0]}
-          </button>
-        ))}
-      </div>
-
-      {/* FOREGROUND CONTENT - OPTIMIZED FOR UNCLUTTERED MOBILE VIEW */}
-      <div
-        className="relative z-20 h-full max-w-7xl mx-auto px-5 flex flex-col justify-end sm:justify-center items-center text-center pb-24 sm:pb-28 pt-[165px] transition-transform duration-300 ease-out"
-        style={{
-          transform: `translate3d(${mousePos.x * 10}px, ${mousePos.y * 10}px, 0px)`,
-        }}
-      >
-        
-        {/* Category Badge */}
-        <div key={`badge-${currentIndex}`} className="opacity-0 animate-fade-up [animation-delay:150ms]">
-          <div className="inline-flex items-center gap-2 bg-neutral-900/80 backdrop-blur-xl border border-white/20 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-3 sm:mb-5 shadow-2xl">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
-            <span className="hidden sm:inline bg-gradient-to-r from-white via-neutral-200 to-amber-200 bg-clip-text text-transparent">
-              {currentSlide.category}
-            </span>
-            <span className="hidden sm:inline h-3 w-px bg-white/20" />
-            <span className="text-amber-400 font-mono tracking-wider">
-              {currentSlide.tag}
-            </span>
-          </div>
-        </div>
-
-        {/* Smaller Wording (Clean Crisp White Text) */}
-        <div key={`sub-${currentIndex}`} className="opacity-0 animate-fade-up [animation-delay:400ms]">
-          <p className="mt-2 text-sm sm:text-lg md:text-xl text-white font-medium max-w-2xl leading-relaxed drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]">
-            {currentSlide.subtitle}
-          </p>
-        </div>
-
-        {/* CTA Action Buttons - Streamlined Single Button on Mobile */}
-        <div key={`cta-${currentIndex}`} className="opacity-0 animate-fade-up [animation-delay:900ms] mt-5 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-          <button
-            onClick={() => onOpenConsultation(currentSlide.cta)}
-            className="w-full sm:w-auto bg-gradient-to-r from-[#e50914] to-amber-600 hover:from-red-700 hover:to-amber-700 text-white px-7 py-3 sm:px-9 sm:py-4 font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-all transform hover:scale-105 shadow-[0_15px_30px_rgba(229,9,20,0.4)] rounded-full border border-red-500/80 flex items-center justify-center gap-2 group cursor-pointer"
-          >
-            <span>{currentSlide.cta}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-
-          <button
-            onClick={() => setIsFullscreen(true)}
-            className="hidden sm:flex w-full sm:w-auto bg-white/10 hover:bg-white hover:text-black backdrop-blur-xl text-white px-8 py-4 font-extrabold text-xs sm:text-sm uppercase tracking-widest border border-white/30 transition-all transform hover:scale-105 rounded-full shadow-2xl items-center justify-center gap-2 cursor-pointer"
-          >
-            <Maximize2 className="w-4 h-4" />
-            <span>View Fullscreen Gallery</span>
-          </button>
-        </div>
-
-      </div>
-
-
-
-      {/* STATS BAR AT BOTTOM */}
-      <div
-        className="absolute bottom-0 left-0 right-0 z-30 bg-black/70 backdrop-blur-xl border-t border-white/15 py-3.5 px-6 hidden md:block transition-transform duration-300 ease-out"
-        style={{
-          transform: `translate3d(${mousePos.x * -6}px, ${mousePos.y * -6}px, 0px)`,
-        }}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs text-neutral-300 font-medium">
-          <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-amber-500" />
-            <span>Igloo Boutique Commercial Interior</span>
-          </div>
-          <div className="h-4 w-px bg-white/20" />
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <span>Biophilic Greenery & Terracotta Arches</span>
-          </div>
-          <div className="h-4 w-px bg-white/20" />
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-amber-500" />
-            <span>German Modular Hardware Integration</span>
-          </div>
-          <div className="h-4 w-px bg-white/20" />
-          <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-amber-500" />
-            <span>Lead Architect: <strong className="text-white">Ranjith Studio</strong></span>
-          </div>
-        </div>
-      </div>
-
-      {/* SLIDE NAVIGATION CONTROLS (PREV/NEXT ONLY) */}
-      <div className="absolute left-6 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-3">
-        <button
-          onClick={handlePrev}
-          aria-label="Previous Slide"
-          className="p-3.5 text-white/80 hover:text-white bg-black/50 hover:bg-amber-600/80 backdrop-blur-xl rounded-full transition-all border border-white/20 shadow-xl cursor-pointer hover:scale-110"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-      </div>
-
-      <button
-        onClick={handleNext}
-        aria-label="Next Slide"
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-30 p-3.5 text-white/80 hover:text-white bg-black/50 hover:bg-amber-600/80 backdrop-blur-xl rounded-full transition-all border border-white/20 shadow-xl cursor-pointer hover:scale-110"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* MOBILE PROGRESS DOTS */}
-      <div className="sm:hidden absolute bottom-16 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/60 px-4 py-2 rounded-full backdrop-blur-xl border border-white/15">
-        {CINEMATIC_SLIDES.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => selectSlide(idx)}
-            className={`transition-all duration-300 ${
-              idx === currentIndex
-                ? "w-7 h-2 bg-amber-500 rounded-full"
-                : "w-2 h-2 bg-white/40 rounded-full"
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* FULLSCREEN LIGHTBOX MODAL */}
-      {isFullscreen && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center p-4 animate-in fade-in duration-300">
-          <button
-            onClick={() => setIsFullscreen(false)}
-            className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-red-600 text-white rounded-full transition-colors border border-white/20"
-          >
-            <X className="w-6 h-6" />
-          </button>
+      {/* MAIN HERO GRID: EDITORIAL ON LEFT, PROMINENT 4K VIDEO STAGE ON RIGHT */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          <div className="max-w-6xl w-full h-[80vh] relative rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.title}
-              className="w-full h-full object-contain bg-black"
-            />
-            <div className="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-md p-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div>
-                <span className="text-xs text-amber-400 font-mono font-bold uppercase tracking-widest">
-                  {currentSlide.category}
+          {/* LEFT COLUMN: CRISP ARCHITECTURAL EDITORIAL */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Main Headline & Subtitle Only */}
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black uppercase tracking-tight text-[#121110] font-sans leading-[1.04]">
+                ARCHITECTURAL
+                <br />
+                <span className="bg-gradient-to-r from-[#A85A32] via-[#C8A265] to-[#121110] bg-clip-text text-transparent">
+                  LIVING & FACADES
                 </span>
-                <h3 className="text-xl font-bold text-white mt-0.5">
-                  {currentSlide.title.replace("\n", " - ")}
-                </h3>
-              </div>
+              </h1>
+              <p className="text-base sm:text-lg lg:text-xl font-semibold text-[#A85A32] tracking-wide pt-1">
+                Spaces engineered around the way you live.
+              </p>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex items-center gap-3.5 flex-wrap pt-2">
               <button
-                onClick={() => {
-                  setIsFullscreen(false);
-                  onOpenConsultation(currentSlide.cta);
-                }}
-                className="bg-amber-500 hover:bg-amber-600 text-black px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all"
+                onClick={() => onOpenConsultation("Hero Architectural Session")}
+                className="bg-[#121110] hover:bg-[#A85A32] text-white font-extrabold text-xs sm:text-sm px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-black/10 hover:scale-105 flex items-center gap-2 cursor-pointer border border-[#121110] uppercase tracking-wider"
               >
-                Book This Architectural Style &rarr;
+                <span>Book Architectural Session</span>
+                <ArrowRight className="w-4 h-4 text-[#C8A265]" />
               </button>
+
+              <a
+                href="#transformation"
+                className="px-6 py-4 rounded-full bg-white hover:bg-[#F7F6F2] text-[#121110] text-xs font-bold border border-[#EAE7E1] hover:border-[#121110]/40 transition-all uppercase tracking-wider flex items-center gap-2 shadow-xs"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#A85A32]" />
+                <span>Transformation Slider</span>
+              </a>
+            </div>
+
+          </div>
+
+          {/* RIGHT COLUMN: PROMINENT, VIBRANT 4K VIDEO THEATER CANVAS */}
+          <div className={`lg:col-span-7 transition-all duration-500 ${isCinemaMode ? "fixed inset-4 z-50 lg:inset-12 bg-black/95 p-4 rounded-3xl shadow-2xl flex flex-col justify-center" : "relative"}`}>
+            
+            {/* VIBRANT VIDEO CONTAINER WITH VIVID SATURATION & ZERO DIMMING */}
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-3xl overflow-hidden border border-[#EAE7E1] shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-black group">
+              
+              {/* 100% VIBRANT VIDEO */}
+              <video
+                ref={videoRef}
+                src="/videos/hero_video.mp4"
+                poster="/images/luxury_living_suite.jpg"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                preload="auto"
+                onCanPlay={handleVideoCanPlay}
+                className="w-full h-full object-cover object-center"
+                style={{
+                  filter: "brightness(1.03) contrast(1.06) saturate(1.15)",
+                  willChange: "transform, opacity",
+                }}
+              />
+
+              {/* TOP FLOATING LIVE 4K BADGE */}
+              <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                <div className="bg-[#121110]/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-2 text-[10px] font-black text-[#C8A265] uppercase tracking-wider shadow-lg">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
+                  <span>4K WALKTHROUGH REEL</span>
+                </div>
+
+                <div className="bg-[#121110]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-[10px] font-mono text-white/90 shadow-md">
+                  60 FPS · TURNKEY
+                </div>
+              </div>
+
+              {/* BOTTOM FLOATING INTERACTIVE CONTROLS BAR (ON THE VIDEO) */}
+              <div className="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {/* Play / Pause Toggle */}
+                  <button
+                    onClick={togglePlay}
+                    className="px-3.5 py-2 rounded-full bg-[#121110]/90 hover:bg-[#1C1A18] backdrop-blur-md border border-white/20 text-white transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold shadow-xl hover:scale-105"
+                    title={isPlaying ? "Pause Video" : "Play Video"}
+                  >
+                    {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#C8A265]" /> : <Play className="w-3.5 h-3.5 text-[#C8A265]" />}
+                    <span className="text-[10px] uppercase font-mono">{isPlaying ? "PAUSE" : "PLAY"}</span>
+                  </button>
+
+                  {/* Sound Toggle (Mute / Unmute) */}
+                  <button
+                    onClick={toggleMute}
+                    className="px-3.5 py-2 rounded-full bg-[#121110]/90 hover:bg-[#1C1A18] backdrop-blur-md border border-white/20 text-white transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold shadow-xl hover:scale-105"
+                    title={isMuted ? "Unmute Audio" : "Mute Audio"}
+                  >
+                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-[#C8A265]" /> : <Volume2 className="w-3.5 h-3.5 text-[#C8A265]" />}
+                    <span className="text-[10px] uppercase font-mono">{isMuted ? "UNMUTE" : "MUTED"}</span>
+                  </button>
+                </div>
+
+                {/* Cinema Mode Toggle */}
+                <button
+                  onClick={() => setIsCinemaMode(!isCinemaMode)}
+                  className="px-3.5 py-2 rounded-full bg-[#121110]/90 hover:bg-[#1C1A18] backdrop-blur-md border border-white/30 text-white transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold shadow-xl hover:scale-105"
+                  title={isCinemaMode ? "Exit Cinema Mode" : "Expand Cinema View"}
+                >
+                  {isCinemaMode ? <Minimize2 className="w-3.5 h-3.5 text-[#C8A265]" /> : <Maximize2 className="w-3.5 h-3.5 text-[#C8A265]" />}
+                  <span className="text-[10px] uppercase font-mono">{isCinemaMode ? "CLOSE" : "EXPAND"}</span>
+                </button>
+              </div>
+
+            </div>
+
+            {/* DISCIPLINE PILL STRIP BENEATH VIDEO */}
+            {!isCinemaMode && (
+              <div className="grid grid-cols-3 gap-2.5 mt-3">
+                {DISCIPLINE_HIGHLIGHTS.map((item, idx) => {
+                  const Icon = item.icon;
+                  const isSelected = activeHighlightIndex === idx;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setActiveHighlightIndex(idx);
+                        onOpenConsultation(item.title);
+                      }}
+                      className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-2 text-left ${
+                        isSelected
+                          ? "bg-white border-[#A85A32] text-[#121110] shadow-md ring-1 ring-[#A85A32]"
+                          : "bg-white border-[#EAE7E1] text-[#5C5852] hover:border-[#C8A265]/60 hover:shadow-xs"
+                      }`}
+                    >
+                      <div className="w-8 h-8 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="overflow-hidden">
+                        <span className="text-[9px] font-extrabold uppercase text-[#A85A32] block truncate">
+                          {item.tag}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#121110] block truncate">
+                          {item.title}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+          </div>
+
+        </div>
+      </div>
+
+      {/* BOTTOM STUDIO METRICS BAR */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#EAE7E1] pt-6 mt-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
+              <Home className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-lg font-black text-[#121110] font-mono block">150+</span>
+              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
+                Turnkey Homes in Chennai
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-lg font-black text-[#121110] font-mono block">10-Year</span>
+              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
+                Factory Joinery Warranty
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-lg font-black text-[#121110] font-mono block">45 Days</span>
+              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
+                Precision Delivery Timeline
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
+              <Award className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-lg font-black text-[#121110] font-mono block">100% In-House</span>
+              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
+                German Machinery & Joinery
+              </span>
             </div>
           </div>
         </div>
-      )}
+      </div>
 
     </section>
   );
