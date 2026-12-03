@@ -348,31 +348,31 @@ export default function GallerySection({ onOpenConsultation }: GallerySectionPro
           })}
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+        {/* Gallery Editorial Masonry */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5 lg:gap-6 space-y-5 lg:space-y-6">
           {visibleItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setLightboxIndex(idx)}
-              className="group relative text-left bg-white border border-[#EAE7E1] rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:border-[#C8A265]/60 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#A85A32]"
+              className="break-inside-avoid w-full block group relative text-left bg-white border border-[#EAE7E1] rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:border-[#C8A265]/60 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#A85A32]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECE8E1]">
+              <div className="relative w-full overflow-hidden bg-[#F5F2EC]">
                 <img
                   src={item.src}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121110]/70 via-[#121110]/10 to-transparent opacity-60 group-hover:opacity-85 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121110]/35 via-transparent to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 {/* Top Badge */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-full bg-[#121110]/75 backdrop-blur-md text-[9px] font-mono uppercase tracking-[0.16em] text-[#FAFAF8] border border-white/15">
+                  <span className="px-2.5 py-1 rounded-full bg-[#121110]/70 backdrop-blur-md text-[9px] font-mono uppercase tracking-[0.16em] text-[#FAFAF8] border border-white/20 shadow-xs">
                     {item.category}
                   </span>
-                  <span className="w-7 h-7 rounded-full bg-white/90 text-[#121110] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                  <span className="w-7 h-7 rounded-full bg-white/95 text-[#121110] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
                     <Expand className="w-3.5 h-3.5" />
                   </span>
                 </div>
