@@ -46,26 +46,33 @@ export default function Header({
       }`}
     >
       <div
-        className={`w-full transition-all duration-500 rounded-full px-4 sm:px-6 lg:px-8 grid grid-cols-12 items-center ${
+        className={`w-full transition-all duration-500 rounded-full px-4 sm:px-6 xl:px-8 flex items-center justify-between gap-2 xl:gap-4 ${
           isScrolled
-            ? "bg-white/95 backdrop-blur-2xl border border-[#EAE7E1] shadow-[0_15px_40px_rgba(0,0,0,0.08)] h-[76px] sm:h-[82px]"
-            : "bg-white/92 backdrop-blur-xl border border-[#EAE7E1] shadow-[0_10px_35px_rgba(0,0,0,0.05)] h-[88px] sm:h-[96px]"
+            ? "bg-white/95 backdrop-blur-2xl border border-[#EAE7E1] shadow-[0_15px_40px_rgba(0,0,0,0.08)] h-[72px] sm:h-[78px]"
+            : "bg-white/92 backdrop-blur-xl border border-[#EAE7E1] shadow-[0_10px_35px_rgba(0,0,0,0.05)] h-[80px] sm:h-[88px]"
         }`}
       >
         {/* ── LEFT SPLIT MENU (DESKTOP) ── */}
-        <nav className="hidden lg:flex col-span-4 items-center justify-start space-x-1 xl:space-x-2 text-[11px] font-extrabold tracking-widest text-[#121110]">
+        <nav className="hidden lg:flex lg:flex-initial xl:flex-1 items-center justify-start gap-0.5 xl:gap-1.5 text-[11px] font-extrabold tracking-wider xl:tracking-widest text-[#121110] whitespace-nowrap">
           <Link
             href="/#four-d-showcase"
-            className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+            className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
           >
             4D VIEW
           </Link>
 
           <Link
             href="/modular-kitchen"
-            className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] text-[#A85A32] hover:text-[#121110] transition-all uppercase"
+            className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] text-[#A85A32] hover:text-[#121110] transition-all uppercase"
           >
             KITCHENS
+          </Link>
+
+          <Link
+            href="/#gallery"
+            className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+          >
+            GALLERY
           </Link>
 
           {/* SERVICES DROPDOWN */}
@@ -76,7 +83,7 @@ export default function Header({
           >
             <button
               onClick={() => setIsServicesOpen(!isServicesOpen)}
-              className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase flex items-center gap-1 cursor-pointer"
+              className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase flex items-center gap-1 cursor-pointer"
             >
               SERVICES
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isServicesOpen ? "rotate-180 text-[#A85A32]" : ""}`} />
@@ -184,7 +191,7 @@ export default function Header({
         </nav>
 
         {/* ── MOBILE LEFT: MENU TOGGLE ── */}
-        <div className="lg:hidden col-span-3 flex items-center justify-start">
+        <div className="lg:hidden flex-1 flex items-center justify-start">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 text-[#121110] hover:text-[#A85A32] hover:bg-[#F7F6F2] rounded-full transition-colors cursor-pointer"
@@ -194,48 +201,41 @@ export default function Header({
           </button>
         </div>
 
-        {/* ── CENTER: BIG PROMINENT LOGO ── */}
-        <div className="col-span-6 lg:col-span-4 flex items-center justify-center">
+        {/* ── CENTER: PROMINENT LOGO ── */}
+        <div className="shrink-0 flex items-center justify-center px-2 lg:px-3">
           <Link href="/" className="flex items-center justify-center group py-1">
             <img
               src="/images/logo.png"
               alt="Nüform - Architecture & Interiors"
               className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
                 isScrolled
-                  ? "h-11 sm:h-14 md:h-16"
-                  : "h-14 sm:h-16 md:h-20 lg:h-22"
+                  ? "h-10 sm:h-12 md:h-14"
+                  : "h-11 sm:h-14 md:h-15 xl:h-16"
               }`}
             />
           </Link>
         </div>
 
         {/* ── RIGHT SPLIT MENU (DESKTOP) ── */}
-        <div className="col-span-3 lg:col-span-4 flex items-center justify-end space-x-1.5 sm:space-x-2.5">
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[11px] font-extrabold tracking-widest text-[#121110]">
+        <div className="flex-1 lg:flex-initial xl:flex-1 flex items-center justify-end gap-1.5 xl:gap-2 whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[11px] font-extrabold tracking-wider xl:tracking-widest text-[#121110]">
             <Link
               href="/false-ceiling"
-              className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+              className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
               CEILINGS
             </Link>
 
             <Link
               href="/acp-cladding"
-              className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+              className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
               FACADES
             </Link>
 
             <Link
-              href="/#gallery"
-              className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
-            >
-              GALLERY
-            </Link>
-
-            <Link
               href="/#contact"
-              className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+              className="px-2.5 xl:px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
               STUDIO
             </Link>
@@ -244,7 +244,7 @@ export default function Header({
           {/* Search Button */}
           <button
             onClick={onOpenSearch}
-            className="p-2.5 text-[#121110] hover:text-[#A85A32] hover:bg-[#F7F6F2] rounded-full transition-all cursor-pointer border border-[#EAE7E1] shadow-xs"
+            className="p-2.5 text-[#121110] hover:text-[#A85A32] hover:bg-[#F7F6F2] rounded-full transition-all cursor-pointer border border-[#EAE7E1] shadow-xs shrink-0"
             title="Search Services"
             aria-label="Search"
           >
@@ -254,7 +254,7 @@ export default function Header({
           {/* CTA Button */}
           <button
             onClick={() => onOpenConsultation()}
-            className="hidden sm:inline-flex bg-[#121110] hover:bg-[#A85A32] text-white font-extrabold text-[11px] px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg cursor-pointer hover:scale-105 border border-[#121110] uppercase tracking-wider shrink-0"
+            className="hidden sm:inline-flex bg-[#121110] hover:bg-[#A85A32] text-white font-extrabold text-[11px] px-4 xl:px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg cursor-pointer hover:scale-105 border border-[#121110] uppercase tracking-wider shrink-0"
           >
             Book 3D Preview
           </button>
