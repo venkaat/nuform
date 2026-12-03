@@ -4,13 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Sparkles,
-  ShieldCheck,
-  Award,
   ArrowRight,
   CheckCircle2,
   MapPin,
-  Clock,
-  Home,
   Volume2,
   VolumeX,
   Play,
@@ -280,56 +276,147 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
         </div>
       </div>
 
-      {/* BOTTOM STUDIO METRICS BAR */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#EAE7E1] pt-6 mt-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
-              <Home className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-lg font-black text-[#121110] font-mono block">150+</span>
-              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
-                Turnkey Homes in Chennai
-              </span>
-            </div>
+      {/* BOTTOM PARTNER BRANDS SHOWCASE */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#EAE7E1] pt-7 mt-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A85A32] block mb-1">
+              Specified Architectural Partners
+            </span>
+            <h3 className="font-serif text-xl sm:text-2xl text-[#121110] tracking-tight">
+              Brands We Work With
+            </h3>
           </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A746C]">
+            OEM Certified Hardware, Glass &amp; Cladding
+          </span>
+        </div>
 
-          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+          {[
+            {
+              id: "blum",
+              name: "blum",
+              category: "Austrian Kitchen Hardware",
+              accent: "group-hover:text-[#F26522]",
+              wordmarkClass: "font-sans font-black lowercase tracking-tight text-2xl",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="30" height="30" rx="6" className="stroke-current" strokeWidth="2.2" />
+                  <path d="M12 10v16M12 18c0-3 2.5-5 5.5-5s5.5 2 5.5 5-2.5 5-5.5 5H12" className="stroke-current" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ),
+            },
+            {
+              id: "hettich",
+              name: "Hettich",
+              category: "German Tandem & Hinges",
+              accent: "group-hover:text-[#D71920]",
+              wordmarkClass: "font-sans font-extrabold tracking-tight text-xl",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M6 7h7v9h10V7h7v22h-7v-7H13v7H6V7z" className="fill-current opacity-90" />
+                </svg>
+              ),
+            },
+            {
+              id: "saint-gobain",
+              name: "SAINT-GOBAIN",
+              category: "Toughened & Acoustic Glass",
+              accent: "group-hover:text-[#005EB8]",
+              wordmarkClass: "font-sans font-extrabold tracking-[0.06em] text-[13px] sm:text-sm",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M5 27h26M8 27v-7a4 4 0 0 1 8 0v7M16 27V14a4 4 0 0 1 8 0v13M24 27v-9a3 3 0 0 1 6 0v9" className="stroke-current" strokeWidth="2.1" strokeLinecap="round" />
+                  <path d="M10 12c3-5 13-5 16 0" className="stroke-current" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              ),
+            },
+            {
+              id: "gyproc",
+              name: "Gyproc",
+              category: "False Ceiling & Drywall",
+              accent: "group-hover:text-[#0072CE]",
+              wordmarkClass: "font-sans font-extrabold tracking-tight text-lg",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M6 12l12-6 12 6-12 6-12-6z" className="stroke-current" strokeWidth="2.1" strokeLinejoin="round" />
+                  <path d="M6 19l12 6 12-6M6 25l12 6 12-6" className="stroke-current" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ),
+            },
+            {
+              id: "hafele",
+              name: "HÄFELE",
+              category: "Sliding Systems & Lighting",
+              accent: "group-hover:text-[#C8102E]",
+              wordmarkClass: "font-sans font-black tracking-[0.12em] text-base",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <rect x="4" y="8" width="28" height="20" rx="3" className="stroke-current" strokeWidth="2.1" />
+                  <path d="M12 13v10M24 13v10M12 18h12" className="stroke-current" strokeWidth="2.4" strokeLinecap="round" />
+                </svg>
+              ),
+            },
+            {
+              id: "centuryply",
+              name: "CENTURYPLY",
+              category: "IS:710 BWP Marine Ply",
+              accent: "group-hover:text-[#B31B1B]",
+              wordmarkClass: "font-sans font-black tracking-[0.06em] text-[13px] sm:text-sm",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="18" r="13" className="stroke-current" strokeWidth="2.1" />
+                  <path d="M12 14h12M10 18h16M12 22h12" className="stroke-current" strokeWidth="2.1" strokeLinecap="round" />
+                </svg>
+              ),
+            },
+            {
+              id: "alucobond",
+              name: "ALUCOBOND",
+              category: "PVDF Exterior ACP Cladding",
+              accent: "group-hover:text-[#1D4E89]",
+              wordmarkClass: "font-sans font-black tracking-[0.08em] text-[13px] sm:text-sm",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M18 5L30 28H6L18 5z" className="stroke-current" strokeWidth="2.1" strokeLinejoin="round" />
+                  <path d="M18 14l5 10H13l5-10z" className="fill-current opacity-85" />
+                </svg>
+              ),
+            },
+            {
+              id: "rehau",
+              name: "REHAU",
+              category: "uPVC & Edgeband Profiles",
+              accent: "group-hover:text-[#00843D]",
+              wordmarkClass: "font-sans font-black tracking-[0.14em] text-base",
+              mark: (
+                <svg viewBox="0 0 36 36" className="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <rect x="6" y="7" width="24" height="22" rx="4" className="stroke-current" strokeWidth="2.1" />
+                  <path d="M14 7v22M22 7v22M6 18h24" className="stroke-current" strokeWidth="1.8" />
+                </svg>
+              ),
+            },
+          ].map((brand) => (
+            <div
+              key={brand.id}
+              className="group flex items-center gap-3.5 px-4 py-3.5 bg-white hover:bg-[#FAFAF8] border border-[#EAE7E1] hover:border-[#C8A265]/70 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300"
+            >
+              <div className={`text-[#2A2622] transition-colors duration-300 ${brand.accent}`}>
+                {brand.mark}
+              </div>
+              <div className="min-w-0">
+                <span
+                  className={`block text-[#121110] transition-colors duration-300 leading-none mb-1 truncate ${brand.wordmarkClass} ${brand.accent}`}
+                >
+                  {brand.name}
+                </span>
+                <span className="text-[10px] text-[#7A746C] font-mono uppercase tracking-wider block truncate">
+                  {brand.category}
+                </span>
+              </div>
             </div>
-            <div>
-              <span className="text-lg font-black text-[#121110] font-mono block">10-Year</span>
-              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
-                Factory Joinery Warranty
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
-              <Clock className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-lg font-black text-[#121110] font-mono block">45 Days</span>
-              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
-                Precision Delivery Timeline
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-3 bg-white border border-[#EAE7E1] rounded-2xl shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#EAE7E1] flex items-center justify-center text-[#A85A32] shrink-0">
-              <Award className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-lg font-black text-[#121110] font-mono block">100% In-House</span>
-              <span className="text-[10px] text-[#6E6A63] uppercase tracking-wider font-semibold">
-                German Machinery & Joinery
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
