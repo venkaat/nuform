@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChefHat,
   Tv,
@@ -74,7 +76,27 @@ const RITUAL_STEPS = [
   },
 ];
 
+const SERVICE_PAGE_HREFS: Record<string, string> = {
+  "modular-kitchen": "/modular-kitchen",
+  "false-ceiling-lighting": "/false-ceiling",
+  "home-theatre": "/soundproofing-studio",
+  "toughened-glass": "/toughened-glass",
+  "aluminium-fabrication": "/aluminium-work",
+  "acp-cladding": "/acp-cladding",
+};
+
+const SERVICE_GUIDE_PILLS = [
+  { href: "/modular-kitchen", label: "Modular Kitchen (6 Types)" },
+  { href: "/false-ceiling", label: "False Ceiling" },
+  { href: "/aluminium-work", label: "Aluminium Work" },
+  { href: "/toughened-glass", label: "Toughened Glass" },
+  { href: "/soundproofing-studio", label: "Soundproofing Studio" },
+  { href: "/acp-cladding", label: "ACP Cladding" },
+  { href: "/pvc-upvc-works", label: "PVC & uPVC Works" },
+];
+
 export default function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"all" | "interior" | "exterior" | "curtains">("all");
   const [activeStep, setActiveStep] = useState(0);
 
@@ -188,14 +210,31 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           ))}
         </div>
 
+        {/* DEDICATED ARCHITECTURAL GUIDES BAR */}
+        <div className="mb-10 flex items-center justify-center gap-2 flex-wrap">
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#A85A32] mr-1">
+            EXPLORE GUIDES:
+          </span>
+          {SERVICE_GUIDE_PILLS.map((guide) => (
+            <Link
+              key={guide.href}
+              href={guide.href}
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#EAE7E1] hover:border-[#A85A32] hover:bg-[#FAFAF8] text-[11px] font-bold text-[#121110] hover:text-[#A85A32] transition-all shadow-2xs"
+            >
+              {guide.label} &rarr;
+            </Link>
+          ))}
+        </div>
+
         {/* SERVICES GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredServices.map((service) => {
             const IconComp = SERVICE_ICONS[service.id] || Sparkles;
+            const pageHref = SERVICE_PAGE_HREFS[service.id] || service.pageHref;
             return (
               <div
                 key={service.id}
-                onClick={() => onSelectService(service.title)}
+                onClick={() => (pageHref ? router.push(pageHref) : onSelectService(service.title))}
                 className="bg-[#FAFAF8] border border-[#EAE7E1] rounded-3xl overflow-hidden hover:border-[#A85A32]/60 hover:bg-white transition-all duration-300 group cursor-pointer hover:shadow-xl flex flex-col justify-between hover:-translate-y-1.5"
               >
                 <div>
@@ -230,7 +269,17 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 </div>
 
                 <div className="m-6 mt-5 pt-4 border-t border-[#EAE7E1] flex items-center justify-between text-xs font-bold text-[#121110] group-hover:text-[#A85A32]">
-                  <span className="tracking-wider uppercase text-[11px]">BOOK THIS SERVICE</span>
+                  {pageHref ? (
+                    <Link
+                      href={pageHref}
+                      onClick={(e) => e.stopPropagation()}
+                      className="tracking-wider uppercase text-[11px] text-[#A85A32] hover:underline"
+                    >
+                      EXPLORE FULL GUIDE
+                    </Link>
+                  ) : (
+                    <span className="tracking-wider uppercase text-[11px]">BOOK THIS SERVICE</span>
+                  )}
                   <ArrowRight className="w-4 h-4 text-[#A85A32] transform group-hover:translate-x-1.5 transition-transform" />
                 </div>
               </div>

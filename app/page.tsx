@@ -1,31 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Header from "@/components/Header";
 import FourDServiceBlock from "@/components/FourDServiceBlock";
 import CinematicHero from "@/components/CinematicHero";
-import TransformationSplitSlider from "@/components/TransformationSplitSlider";
-import ArchitecturalShowcase from "@/components/ArchitecturalShowcase";
-import CuratedPortfolio from "@/components/CuratedPortfolio";
-import ServicesSection from "@/components/ServicesSection";
 import SearchModal from "@/components/SearchModal";
 import ConsultationModal from "@/components/ConsultationModal";
-import { CheckCircle2 } from "lucide-react";
 
 export default function Home() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("");
   const [selectedDesigner, setSelectedDesigner] = useState<string>("");
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isNavRevealed, setIsNavRevealed] = useState(false);
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 3500);
-  };
 
   const handleOpenConsultation = (serviceOrDesigner?: string) => {
     if (serviceOrDesigner && serviceOrDesigner.includes("Designer")) {
@@ -48,14 +36,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#121110] font-sans antialiased selection:bg-[#C8A265]/30 selection:text-[#121110]">
-      {/* Toast Notification */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#121110] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-[#EAE7E1] animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <CheckCircle2 className="w-5 h-5 text-[#C8A265] shrink-0" />
-          <span className="text-sm font-medium">{toastMessage}</span>
-        </div>
-      )}
-
       {/* Navigation - Positioned fixed over CinematicHero, slides down into place */}
       <div className={`fixed top-0 left-0 right-0 z-50 transition-all duration-1000 ease-out transform ${
         isNavRevealed ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
@@ -77,29 +57,6 @@ export default function Home() {
           onHeroLoaded={() => {
             setTimeout(() => setIsNavRevealed(true), 300);
           }}
-        />
-
-        {/* Interactive Before & After Transformation Slider (Left Unfurnished vs Right Furnished) */}
-        <TransformationSplitSlider
-          onOpenConsultation={handleOpenConsultation}
-        />
-
-        {/* Joinery & Architectural Standards Showcase (CNC precision, Ranjith Parameswaran, Smart Theatres) */}
-        <ArchitecturalShowcase
-          onOpenConsultation={handleOpenConsultation}
-        />
-
-        {/* Curated Architectural Lookbook & Signature Residences in Chennai */}
-        <CuratedPortfolio
-          onSelectProject={(projName) => {
-            handleOpenConsultation(projName);
-          }}
-          onShowToast={showToast}
-        />
-
-        {/* 4-Step Architectural Ritual & 9 Detailed Disciplines */}
-        <ServicesSection
-          onSelectService={(serviceName) => handleOpenConsultation(serviceName)}
         />
       </main>
 
@@ -128,11 +85,12 @@ export default function Home() {
                 Specializations
               </h4>
               <ul className="space-y-2.5 text-xs text-[#DED6C9]/85">
-                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Modular Kitchens & TV Panelling</a></li>
-                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Toughened Glass & Aluminium</a></li>
-                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">ACP Cladding & Facades</a></li>
-                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Motorized Blinds & Drapery</a></li>
-                <li><a href="#services" className="hover:text-[#C8A265] transition-colors">Home Theatres & False Ceilings</a></li>
+                <li><Link href="/modular-kitchen" className="hover:text-[#C8A265] transition-colors">Modular Kitchens (6 Types)</Link></li>
+                <li><Link href="/toughened-glass" className="hover:text-[#C8A265] transition-colors">Toughened Glass &amp; Aluminium</Link></li>
+                <li><Link href="/acp-cladding" className="hover:text-[#C8A265] transition-colors">ACP Cladding &amp; Facades</Link></li>
+                <li><Link href="/pvc-upvc-works" className="hover:text-[#C8A265] transition-colors">PVC &amp; uPVC Works</Link></li>
+                <li><Link href="/false-ceiling" className="hover:text-[#C8A265] transition-colors">False Ceilings &amp; Lighting</Link></li>
+                <li><Link href="/soundproofing-studio" className="hover:text-[#C8A265] transition-colors">Soundproofing &amp; Studios</Link></li>
               </ul>
             </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Search, ChevronDown, Menu, X, MapPin, Sparkles, Building, Layers, Sliders } from "lucide-react";
 import { CLIENT_SERVICES, ServiceItem } from "@/lib/servicesData";
 
@@ -53,12 +54,19 @@ export default function Header({
       >
         {/* ── LEFT SPLIT MENU (DESKTOP) ── */}
         <nav className="hidden lg:flex col-span-4 items-center justify-start space-x-1 xl:space-x-2 text-[11px] font-extrabold tracking-widest text-[#121110]">
-          <a
-            href="#projects"
+          <Link
+            href="/#four-d-showcase"
             className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
           >
-            SPACES
-          </a>
+            4D VIEW
+          </Link>
+
+          <Link
+            href="/modular-kitchen"
+            className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] text-[#A85A32] hover:text-[#121110] transition-all uppercase"
+          >
+            KITCHENS
+          </Link>
 
           {/* SERVICES DROPDOWN */}
           <div
@@ -120,12 +128,10 @@ export default function Header({
                 {/* Tab Content */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1">
                   {CLIENT_SERVICES.filter((s) => s.category === activeMegaTab).map((service) => (
-                    <button
+                    <Link
                       key={service.id}
-                      onClick={() => {
-                        setIsServicesOpen(false);
-                        onOpenConsultation(service.title);
-                      }}
+                      href={service.pageHref}
+                      onClick={() => setIsServicesOpen(false)}
                       className="text-left p-3.5 rounded-2xl bg-[#FAFAF8] hover:bg-white hover:shadow-md transition-all group/item border border-[#EAE7E1] hover:border-[#A85A32]/50 cursor-pointer flex flex-col justify-between"
                     >
                       <div>
@@ -140,10 +146,37 @@ export default function Header({
                         </p>
                       </div>
                       <span className="text-[9px] font-bold text-[#A85A32] mt-2 block">
-                        Book Consultation &rarr;
+                        Explore Service &rarr;
                       </span>
-                    </button>
+                    </Link>
                   ))}
+                </div>
+
+                {/* Dedicated Architectural Service Guides */}
+                <div className="mt-4 pt-3.5 border-t border-[#EAE7E1]">
+                  <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#66615B] block mb-2">
+                    In-Depth Architectural Guides
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { href: "/modular-kitchen", label: "Modular Kitchen" },
+                      { href: "/false-ceiling", label: "False Ceiling" },
+                      { href: "/aluminium-work", label: "Aluminium Work" },
+                      { href: "/toughened-glass", label: "Toughened Glass" },
+                      { href: "/soundproofing-studio", label: "Soundproofing Studio" },
+                      { href: "/acp-cladding", label: "ACP Cladding" },
+                      { href: "/pvc-upvc-works", label: "PVC & uPVC Works" },
+                    ].map((guide) => (
+                      <Link
+                        key={guide.href}
+                        href={guide.href}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="px-2.5 py-1 rounded-full bg-[#F7F6F2] hover:bg-[#121110] hover:text-white border border-[#EAE7E1] text-[10px] font-bold text-[#121110] transition-colors"
+                      >
+                        {guide.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
@@ -163,7 +196,7 @@ export default function Header({
 
         {/* ── CENTER: BIG PROMINENT LOGO ── */}
         <div className="col-span-6 lg:col-span-4 flex items-center justify-center">
-          <a href="#" className="flex items-center justify-center group py-1">
+          <Link href="/" className="flex items-center justify-center group py-1">
             <img
               src="/images/logo.png"
               alt="Nüform - Architecture & Interiors"
@@ -173,32 +206,32 @@ export default function Header({
                   : "h-14 sm:h-16 md:h-20 lg:h-22"
               }`}
             />
-          </a>
+          </Link>
         </div>
 
         {/* ── RIGHT SPLIT MENU (DESKTOP) ── */}
         <div className="col-span-3 lg:col-span-4 flex items-center justify-end space-x-1.5 sm:space-x-2.5">
           <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[11px] font-extrabold tracking-widest text-[#121110]">
-            <a
-              href="#craft"
+            <Link
+              href="/false-ceiling"
               className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
-              CRAFT
-            </a>
+              CEILINGS
+            </Link>
 
-            <a
-              href="#ritual"
+            <Link
+              href="/acp-cladding"
               className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
-              RITUAL
-            </a>
+              FACADES
+            </Link>
 
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
               STUDIO
-            </a>
+            </Link>
           </nav>
 
           {/* Search Button */}
@@ -225,11 +258,15 @@ export default function Header({
       {isMobileMenuOpen && (
         <div className="lg:hidden mt-2 bg-white/98 backdrop-blur-2xl border border-[#EAE7E1] rounded-3xl p-6 space-y-4 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-3 font-bold text-xs tracking-widest uppercase text-[#121110]">
-            <a href="#projects" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">SPACES</a>
-            <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">SERVICES</a>
-            <a href="#craft" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">CRAFT STANDARDS</a>
-            <a href="#ritual" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">THE RITUAL</a>
-            <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">STUDIO</a>
+            <Link href="/#four-d-showcase" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">4D SHOWCASE</Link>
+            <Link href="/modular-kitchen" onClick={() => setIsMobileMenuOpen(false)} className="text-[#A85A32] hover:text-[#121110] transition-colors py-1.5">MODULAR KITCHENS (6 TYPES)</Link>
+            <Link href="/false-ceiling" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">FALSE CEILING</Link>
+            <Link href="/aluminium-work" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">ALUMINIUM WORK</Link>
+            <Link href="/toughened-glass" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">TOUGHENED GLASS</Link>
+            <Link href="/soundproofing-studio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">SOUNDPROOFING STUDIO</Link>
+            <Link href="/acp-cladding" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">ACP CLADDING</Link>
+            <Link href="/pvc-upvc-works" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">PVC &amp; uPVC WORKS</Link>
+            <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">STUDIO</Link>
           </nav>
           <div className="pt-4 border-t border-[#EAE7E1]">
             <button

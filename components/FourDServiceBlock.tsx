@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChefHat,
   Lightbulb,
@@ -35,6 +37,7 @@ interface DimensionService {
   specs: string[];
   images: ServicePhoto[];
   consultationService: string;
+  pageHref: string;
   icon: React.ElementType;
   accentLabel: string;
 }
@@ -68,6 +71,7 @@ const FOUR_D_SERVICES: DimensionService[] = [
       },
     ],
     consultationService: "Modular Kitchen",
+    pageHref: "/modular-kitchen",
     icon: ChefHat,
     accentLabel: "FACE 0°",
   },
@@ -95,6 +99,7 @@ const FOUR_D_SERVICES: DimensionService[] = [
       },
     ],
     consultationService: "False Ceiling & Lighting Designs",
+    pageHref: "/false-ceiling",
     icon: Lightbulb,
     accentLabel: "FACE 90°",
   },
@@ -122,6 +127,7 @@ const FOUR_D_SERVICES: DimensionService[] = [
       },
     ],
     consultationService: "Soundproofing & Acoustic Isolation",
+    pageHref: "/soundproofing-studio",
     icon: Volume2,
     accentLabel: "FACE 180°",
   },
@@ -149,6 +155,7 @@ const FOUR_D_SERVICES: DimensionService[] = [
       },
     ],
     consultationService: "ACP Cladding",
+    pageHref: "/acp-cladding",
     icon: Building2,
     accentLabel: "FACE 270°",
   },
@@ -157,6 +164,7 @@ const FOUR_D_SERVICES: DimensionService[] = [
 export default function FourDServiceBlock({
   onOpenConsultation,
 }: FourDServiceBlockProps) {
+  const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
   const [photoIndices, setPhotoIndices] = useState<number[]>([0, 0, 0, 0]);
   const [isPaused, setIsPaused] = useState(false);
@@ -285,7 +293,7 @@ export default function FourDServiceBlock({
   }, [isPaused, isHovered, isDragging]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
+    if ((e.target as HTMLElement).closest("button, a")) return;
     targetAngleRef.current = null;
     setIsDragging(true);
     pointerStartRef.current = {
@@ -319,10 +327,21 @@ export default function FourDServiceBlock({
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isDragging) {
+      const start = pointerStartRef.current;
+      const moved = start
+        ? Math.hypot(e.clientX - start.x, e.clientY - start.y)
+        : 999;
       setIsDragging(false);
       pointerStartRef.current = null;
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+      if (moved < 6) {
+        const faceEl = (e.target as HTMLElement).closest("[data-face-href]");
+        const faceHref = faceEl?.getAttribute("data-face-href");
+        if (faceHref) {
+          router.push(faceHref);
+        }
       }
     }
   };
@@ -456,7 +475,7 @@ export default function FourDServiceBlock({
             </div>
           </div>
 
-          <div className="pt-1.5 pointer-events-auto">
+          <div className="pt-1.5 pointer-events-auto flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={(e) => {
@@ -468,6 +487,14 @@ export default function FourDServiceBlock({
               <span>Book 3D Session</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+            <Link
+              href={activeService.pageHref}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-[11px] font-extrabold uppercase tracking-wider transition-all"
+            >
+              <span>Full Guide</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C8A265]" />
+            </Link>
           </div>
         </div>
 
@@ -477,13 +504,11 @@ export default function FourDServiceBlock({
             const Icon = service.icon;
             const isSelected = activeIndex === idx;
             return (
-              <button
+              <Link
                 key={service.id}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  rotateToFace(idx);
-                }}
+                href={service.pageHref}
+                onMouseEnter={() => rotateToFace(idx)}
+                onClick={(e) => e.stopPropagation()}
                 className={`w-full text-left px-3.5 py-2.5 rounded-2xl border backdrop-blur-md transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
                   isSelected
                     ? "bg-white/15 border-[#C8A265] text-white shadow-lg"
@@ -510,7 +535,7 @@ export default function FourDServiceBlock({
                   </div>
                 </div>
                 {isSelected && <Sparkles className="w-3.5 h-3.5 text-[#C8A265] shrink-0" />}
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -580,7 +605,8 @@ export default function FourDServiceBlock({
               return (
                 <div
                   key={service.id}
-                  className="absolute inset-0 rounded-2xl overflow-hidden border border-[#C8A265]/45 bg-[#191715] shadow-2xl"
+                  data-face-href={service.pageHref}
+                  className="absolute inset-0 rounded-2xl overflow-hidden border border-[#C8A265]/45 bg-[#191715] shadow-2xl cursor-pointer"
                   style={{
                     transform: `rotateY(${idx * 90}deg) translateZ(calc(var(--block-w) / 2))`,
                     backfaceVisibility: "hidden",
@@ -619,17 +645,14 @@ export default function FourDServiceBlock({
                     <p className="text-[11px] text-[#E6DFD3]/90 font-medium mt-0.5 line-clamp-1">
                       {facePhoto.caption}
                     </p>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenConsultation(service.consultationService);
-                      }}
+                    <Link
+                      href={service.pageHref}
+                      onClick={(e) => e.stopPropagation()}
                       className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#A85A32] hover:bg-[#C8A265] hover:text-[#121110] text-white text-[10px] font-extrabold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <span>Explore Service</span>
                       <ArrowRight className="w-3 h-3" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               );
@@ -736,13 +759,14 @@ export default function FourDServiceBlock({
             return (
               <div
                 key={service.id}
-                onClick={() => rotateToFace(idx)}
-                role="button"
+                onMouseEnter={() => rotateToFace(idx)}
+                onClick={() => router.push(service.pageHref)}
+                role="link"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    rotateToFace(idx);
+                    router.push(service.pageHref);
                   }
                 }}
                 className={`w-full text-left rounded-2xl border p-4 transition-all duration-300 cursor-pointer flex flex-col justify-between gap-3 ${
@@ -813,21 +837,30 @@ export default function FourDServiceBlock({
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#EAE7E1]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#EAE7E1] gap-2">
                   <span className="text-[10px] font-bold text-[#45403B] truncate">
                     {service.specs[0]}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenConsultation(service.consultationService);
-                    }}
-                    className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#A85A32] hover:text-[#121110] transition-colors cursor-pointer shrink-0"
-                  >
-                    <span>Book</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Link
+                      href={service.pageHref}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[10px] font-extrabold uppercase tracking-wider text-[#121110] hover:text-[#A85A32] underline underline-offset-2"
+                    >
+                      Guide
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenConsultation(service.consultationService);
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#A85A32] hover:text-[#121110] transition-colors cursor-pointer"
+                    >
+                      <span>Book</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
                 </div>
               </div>
             );

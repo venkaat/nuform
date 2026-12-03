@@ -7,6 +7,7 @@ export interface ServiceItem {
   fullDesc: string;
   tag: string;
   image: string;
+  pageHref: string;
 }
 
 export const CLIENT_SERVICES: ServiceItem[] = [
@@ -20,6 +21,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Precision German CNC joinery, moisture-resistant acrylic & PU finishes, seamless quartz waterfall islands, and custom pantry pullouts.",
     tag: "SIGNATURE",
     image: "/images/Kitchen/IMG_20251031_125838.jpg",
+    pageHref: "/modular-kitchen",
   },
   {
     id: "tv-unit-wall-panelling",
@@ -30,6 +32,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Bespoke acoustic louvers, bookmatched marble slabs, floating consoles with concealed cable routing & ambient 3000K LED backlighting.",
     tag: "FEATURED",
     image: "/images/luxury_living_suite.jpg",
+    pageHref: "/pvc-upvc-works#wpc-fluted-louvers",
   },
   {
     id: "balcony-sitout",
@@ -40,6 +43,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Outdoor terrace retreats featuring composite deck flooring, vertical green walls, ambient hanging pendants & weatherproof swing loungers.",
     tag: "OUTDOOR",
     image: "/images/cat_outdoor.jpg",
+    pageHref: "/aluminium-work#louvers-pergolas",
   },
   {
     id: "false-ceiling-lighting",
@@ -50,6 +54,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Seamless acoustic false ceilings, recessed continuous 3000K cove glow, magnetic snap-in spot fixtures & smartphone app scene automation.",
     tag: "LIGHTING",
     image: "/images/Falls_ceiling/IMG_1648.jpg",
+    pageHref: "/false-ceiling",
   },
   {
     id: "home-theatre",
@@ -60,6 +65,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Calibrated room acoustics, bass traps, high-density velvet wall panels, tiered motorized leather recliners & galaxy starlight ceilings.",
     tag: "LUXURY",
     image: "/images/luxury_home_theatre.jpg",
+    pageHref: "/soundproofing-studio",
   },
   {
     id: "toughened-glass",
@@ -70,6 +76,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "10mm-12mm architectural tempered safety glass, sound-dampening sliding partitions, bronze-tinted wardrobe glass & brass-framed mirrors.",
     tag: "GLASS CRAFT",
     image: "/images/luxury_master_bedroom.jpg",
+    pageHref: "/toughened-glass",
   },
   {
     id: "aluminium-fabrication",
@@ -80,6 +87,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Anodized and powder-coated premium slim profile frames, thermal-break double glazing, acoustic seals & heavy-duty roller track systems.",
     tag: "FABRICATION",
     image: "/images/cat_workspace.jpg",
+    pageHref: "/aluminium-work",
   },
 
   // --- 2. EXTERIOR (4 services) ---
@@ -92,6 +100,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Weatherproof, fire-retardant PVDF exterior wall cladding, wooden texture panels, 3D parametric facade geometric designs & seamless jointing.",
     tag: "FACADE",
     image: "/images/acp_cladding/IMG_2804.jpg",
+    pageHref: "/acp-cladding",
   },
   {
     id: "structural-glazing",
@@ -102,6 +111,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "UV-reflective architectural curtain glass facades, stainless steel spider fitting systems, sound-dampening laminate glass & modern commercial frontages.",
     tag: "GLAZING",
     image: "/images/acp_cladding/IMG_2802.jpg",
+    pageHref: "/toughened-glass#commercial-glazing",
   },
   {
     id: "sign-boards",
@@ -112,6 +122,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Precision laser-cut brass, stainless steel, and edge-lit acrylic signage with weatherproof Samsung LED modules for corporate & luxury villa entrances.",
     tag: "SIGNAGE",
     image: "/images/acp_cladding/IMG_20260419_070131.jpg",
+    pageHref: "/acp-cladding#acp-3d-signage",
   },
   {
     id: "exterior-roofing",
@@ -122,6 +133,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Heavy-duty terrace roofing structures, motorized louvered pergolas, acoustic puff sheet canopies, and tempered glass skylights for open courtyards.",
     tag: "ROOFING",
     image: "/images/cafe_ceiling_greenery.jpg",
+    pageHref: "/aluminium-work#louvers-pergolas",
   },
 
   // --- 3. CURTAINS & BLINDS (OR) SHADES ---
@@ -134,5 +146,6 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     fullDesc: "Motorized Somfy smart blinds, luxury Belgian linen drapes, wooden Venetian blinds, zebra day-and-night shades, Roman blinds & acoustic blackout curtains.",
     tag: "SHADES",
     image: "/images/luxury_master_bedroom.jpg",
+    pageHref: "/pvc-upvc-works#upvc-balcony-french",
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   Sparkles,
   ShieldCheck,
@@ -32,6 +33,7 @@ interface DisciplineFeature {
   title: string;
   tag: string;
   desc: string;
+  href: string;
   icon: React.ElementType;
 }
 
@@ -41,6 +43,7 @@ const DISCIPLINE_HIGHLIGHTS: DisciplineFeature[] = [
     title: "Monolithic Kitchen & Living",
     tag: "INTERIOR WORKS",
     desc: "German Blum Servo-Drive cabinetry, Italian Calacatta quartz islands & solid teak acoustic woodwork.",
+    href: "/modular-kitchen",
     icon: ChefHat,
   },
   {
@@ -48,6 +51,7 @@ const DISCIPLINE_HIGHLIGHTS: DisciplineFeature[] = [
     title: "Dolby Atmos Acoustic Cinema",
     tag: "SMART THEATRES",
     desc: "Calibrated micro-grooved acoustic louvers, starlight fiber ceilings & motorized nappa recliners.",
+    href: "/soundproofing-studio",
     icon: Film,
   },
   {
@@ -55,6 +59,7 @@ const DISCIPLINE_HIGHLIGHTS: DisciplineFeature[] = [
     title: "ACP Facades & Motorized Blinds",
     tag: "EXTERIOR & SHADES",
     desc: "PVDF facade cladding, structural glazing & Somfy motorized blackout architectural drapery.",
+    href: "/acp-cladding",
     icon: Layers,
   },
 ];
@@ -152,13 +157,13 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
                 <ArrowRight className="w-4 h-4 text-[#C8A265]" />
               </button>
 
-              <a
-                href="#transformation"
+              <Link
+                href="/modular-kitchen"
                 className="px-6 py-4 rounded-full bg-white hover:bg-[#F7F6F2] text-[#121110] text-xs font-bold border border-[#EAE7E1] hover:border-[#121110]/40 transition-all uppercase tracking-wider flex items-center gap-2 shadow-xs"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#A85A32]" />
-                <span>Transformation Slider</span>
-              </a>
+                <span>Modular Kitchen Guide</span>
+              </Link>
             </div>
 
           </div>
@@ -243,12 +248,10 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
                   const Icon = item.icon;
                   const isSelected = activeHighlightIndex === idx;
                   return (
-                    <button
+                    <Link
                       key={item.id}
-                      onClick={() => {
-                        setActiveHighlightIndex(idx);
-                        onOpenConsultation(item.title);
-                      }}
+                      href={item.href}
+                      onMouseEnter={() => setActiveHighlightIndex(idx)}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-2 text-left ${
                         isSelected
                           ? "bg-white border-[#A85A32] text-[#121110] shadow-md ring-1 ring-[#A85A32]"
@@ -266,7 +269,7 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
                           {item.title}
                         </span>
                       </div>
-                    </button>
+                    </Link>
                   );
                 })}
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Search, X, ArrowRight, Sparkles } from "lucide-react";
 import { CLIENT_SERVICES } from "@/lib/servicesData";
 
@@ -10,7 +11,7 @@ interface SearchModalProps {
   onSelectService: (serviceName: string) => void;
 }
 
-export default function SearchModal({ isOpen, onClose, onSelectService }: SearchModalProps) {
+export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
 
   if (!isOpen) return null;
@@ -50,12 +51,10 @@ export default function SearchModal({ isOpen, onClose, onSelectService }: Search
         <div className="mt-4 max-h-96 overflow-y-auto divide-y divide-[#EAE7E1] pr-1">
           {filteredServices.length > 0 ? (
             filteredServices.map((service) => (
-              <div
+              <Link
                 key={service.id}
-                onClick={() => {
-                  onSelectService(service.title);
-                  onClose();
-                }}
+                href={service.pageHref}
+                onClick={onClose}
                 className="py-3.5 px-3 hover:bg-[#FAFAF8] rounded-2xl cursor-pointer transition-colors flex items-center justify-between group"
               >
                 <div>
@@ -73,11 +72,11 @@ export default function SearchModal({ isOpen, onClose, onSelectService }: Search
                   <p className="text-[11px] text-[#66615B] mt-0.5">{service.shortDesc}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#A85A32] group-hover:translate-x-1 transition-all shrink-0 ml-3" />
-              </div>
+              </Link>
             ))
           ) : (
             <div className="py-8 text-center text-xs text-[#66615B]">
-              No matching architectural services found for "{query}".
+              No matching architectural services found for &ldquo;{query}&rdquo;.
             </div>
           )}
         </div>
