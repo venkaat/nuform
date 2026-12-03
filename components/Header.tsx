@@ -256,7 +256,7 @@ export default function Header({
             onClick={() => onOpenConsultation()}
             className="hidden sm:inline-flex bg-[#121110] hover:bg-[#A85A32] text-white font-extrabold text-[11px] px-4 xl:px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg cursor-pointer hover:scale-105 border border-[#121110] uppercase tracking-wider shrink-0"
           >
-            Book 3D Preview
+            Free Consultation
           </button>
         </div>
       </div>
@@ -284,7 +284,7 @@ export default function Header({
               }}
               className="w-full bg-[#121110] hover:bg-[#A85A32] text-white py-3.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer"
             >
-              Book 3D Preview
+              Free Consultation
             </button>
           </div>
         </div>
