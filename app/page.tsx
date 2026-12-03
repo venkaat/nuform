@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import FourDServiceBlock from "@/components/FourDServiceBlock";
 import CinematicHero from "@/components/CinematicHero";
+import GallerySection from "@/components/GallerySection";
 import SearchModal from "@/components/SearchModal";
 import ConsultationModal from "@/components/ConsultationModal";
 
@@ -58,6 +59,9 @@ export default function Home() {
             setTimeout(() => setIsNavRevealed(true), 300);
           }}
         />
+
+        {/* Lightweight Executed Works Gallery showcasing curated real site photography */}
+        <GallerySection onOpenConsultation={handleOpenConsultation} />
       </main>
 
       {/* Footer */}

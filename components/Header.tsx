@@ -227,6 +227,13 @@ export default function Header({
             </Link>
 
             <Link
+              href="/#gallery"
+              className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
+            >
+              GALLERY
+            </Link>
+
+            <Link
               href="/#contact"
               className="px-3 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase"
             >
@@ -266,6 +273,7 @@ export default function Header({
             <Link href="/soundproofing-studio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">SOUNDPROOFING STUDIO</Link>
             <Link href="/acp-cladding" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">ACP CLADDING</Link>
             <Link href="/pvc-upvc-works" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1">PVC &amp; uPVC WORKS</Link>
+            <Link href="/#gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">PORTFOLIO GALLERY</Link>
             <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">STUDIO</Link>
           </nav>
           <div className="pt-4 border-t border-[#EAE7E1]">
