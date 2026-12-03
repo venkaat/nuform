@@ -367,14 +367,14 @@ export default function FourDServiceBlock({
           setIsHovered(false);
           hoverOffsetRef.current = { x: 0, y: 0 };
         }}
-        className={`relative w-full h-[460px] sm:h-[520px] lg:h-[560px] bg-gradient-to-b from-[#171513] via-[#121110] to-[#1D1A17] border-y border-[#2E2924] shadow-[0_25px_65px_rgba(18,17,16,0.18)] flex items-center justify-center overflow-hidden select-none touch-pan-y ${
+        className={`relative w-full h-[520px] sm:h-[600px] lg:h-[660px] bg-gradient-to-b from-[#171513] via-[#121110] to-[#1D1A17] border-y border-[#2E2924] shadow-[0_25px_65px_rgba(18,17,16,0.18)] flex items-center justify-center overflow-hidden select-none touch-pan-y ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
-          perspective: "1450px",
-          ["--block-w" as string]: "clamp(210px, 28vw, 315px)",
-          ["--block-h" as string]: "clamp(260px, 34vw, 375px)",
-          ["--cage-size" as string]: "clamp(275px, 37vw, 415px)",
+          perspective: "1600px",
+          ["--block-w" as string]: "clamp(235px, 31vw, 370px)",
+          ["--block-h" as string]: "clamp(295px, 38vw, 445px)",
+          ["--cage-size" as string]: "clamp(310px, 41vw, 480px)",
         }}
       >
         {/* Subtle Architectural Coordinate Grid Backdrop */}
@@ -433,7 +433,7 @@ export default function FourDServiceBlock({
         </div>
 
         {/* LEFT FLOATING EDITORIAL CALLOUT (DESKTOP WIDE VIEW) */}
-        <div className="hidden lg:flex absolute left-10 xl:left-14 top-1/2 -translate-y-1/2 z-20 max-w-xs xl:max-w-sm flex-col gap-2.5 pointer-events-none">
+        <div className="hidden lg:flex absolute left-6 xl:left-12 top-1/2 -translate-y-1/2 z-20 max-w-[260px] xl:max-w-[330px] flex-col gap-2.5 pointer-events-none">
           <span className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#C8A265]">
             {activeService.tag}
           </span>
@@ -499,7 +499,7 @@ export default function FourDServiceBlock({
         </div>
 
         {/* RIGHT FLOATING QUICK DIMENSION RAIL (DESKTOP WIDE VIEW) */}
-        <div className="hidden lg:flex absolute right-10 xl:right-14 top-1/2 -translate-y-1/2 z-20 flex-col gap-2 w-56 xl:w-64">
+        <div className="hidden lg:flex absolute right-6 xl:right-12 top-1/2 -translate-y-1/2 z-20 flex-col gap-2 w-48 xl:w-60">
           {FOUR_D_SERVICES.map((service, idx) => {
             const Icon = service.icon;
             const isSelected = activeIndex === idx;
