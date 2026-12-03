@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Clock, Globe, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import Header from "@/components/Header";
 import FourDServiceBlock from "@/components/FourDServiceBlock";
 import CinematicHero from "@/components/CinematicHero";
@@ -64,85 +65,188 @@ export default function Home() {
         <GallerySection onOpenConsultation={handleOpenConsultation} />
       </main>
 
-      {/* Footer */}
-      <footer id="contact" className="bg-[#181513] text-[#EBE5DA]/85 py-16 border-t border-[#2D2723]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#2D2723]">
-            <div>
-              <a href="#" className="inline-block mb-4">
-                <img
-                  src="/images/logo_light.png"
-                  alt="Nüform - Interior Designs & Constructions"
-                  className="h-28 sm:h-36 md:h-44 w-auto object-contain drop-shadow-lg"
-                />
-              </a>
-              <p className="text-xs leading-relaxed text-[#DED6C9]/80">
-                End-to-end interior architecture, exterior facade engineering & custom blinds in Chennai. Built to inspire beyond the surface.
-              </p>
-              <div className="mt-4 text-xs font-semibold text-[#C8A265]">
-                Lead Architect: Ranjith Parameswaran
+      {/* Catchy Editorial Architectural Footer */}
+      <footer
+        id="contact"
+        className="relative overflow-hidden bg-[#121110] text-[#EBE5DA] border-t border-[#2A2420]"
+      >
+        {/* Warm Atmospheric Brass & Terracotta Glows */}
+        <div className="pointer-events-none absolute -top-40 left-1/4 w-[480px] h-[480px] rounded-full bg-[#A85A32]/15 blur-[130px]" />
+        <div className="pointer-events-none absolute -bottom-32 right-1/5 w-[420px] h-[420px] rounded-full bg-[#C8A265]/10 blur-[130px]" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-10">
+          {/* Top Catchy Hero CTA Banner */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-14 border-b border-white/10">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-[#C8A265]/30 mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-[#C8A265]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C8A265]">
+                  Chennai&apos;s Turnkey Interior &amp; Facade Studio
+                </span>
               </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Specializations
-              </h4>
-              <ul className="space-y-2.5 text-xs text-[#DED6C9]/85">
-                <li><Link href="/modular-kitchen" className="hover:text-[#C8A265] transition-colors">Modular Kitchens (6 Types)</Link></li>
-                <li><Link href="/toughened-glass" className="hover:text-[#C8A265] transition-colors">Toughened Glass &amp; Aluminium</Link></li>
-                <li><Link href="/acp-cladding" className="hover:text-[#C8A265] transition-colors">ACP Cladding &amp; Facades</Link></li>
-                <li><Link href="/pvc-upvc-works" className="hover:text-[#C8A265] transition-colors">PVC &amp; uPVC Works</Link></li>
-                <li><Link href="/false-ceiling" className="hover:text-[#C8A265] transition-colors">False Ceilings &amp; Lighting</Link></li>
-                <li><Link href="/soundproofing-studio" className="hover:text-[#C8A265] transition-colors">Soundproofing &amp; Studios</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Contact & Studio
-              </h4>
-              <ul className="space-y-3 text-xs text-[#EBE5DA]/90">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#C8A265] font-bold">📍</span>
-                  <span>No.62, A-Block, 11th Street, 2nd Avenue, Anna Nagar, Chennai - 600102.</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#C8A265] font-bold">📞</span>
-                  <a href="tel:+919361915774" className="hover:text-white transition-colors">+91 93619 15774</a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#C8A265] font-bold">✉️</span>
-                  <a href="mailto:info@nuforminteriors.com" className="hover:text-white transition-colors">info@nuforminteriors.com</a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-[#C8A265] font-bold">🌐</span>
-                  <a href="https://www.nuforminteriors.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">www.nuforminteriors.com</a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">
-                Design Consultation
-              </h4>
-              <p className="text-xs leading-relaxed text-[#DED6C9]/80 mb-4">
-                Book a free 45-minute 3D design consultation with our interior architects and facade engineers.
+              <h2 className="font-serif text-3xl sm:text-5xl text-[#FAFAF8] tracking-tight leading-[1.08]">
+                Your Space Deserves{" "}
+                <span className="italic font-light text-[#C8A265]">
+                  Architecture That Lasts.
+                </span>
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#C9C1B6] leading-relaxed">
+                From handleless modular kitchens and acoustic studios to bold ACP storefronts
+                &mdash; walk through your custom 3D preview before we cut a single panel.
               </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
               <button
+                type="button"
                 onClick={() => handleOpenConsultation()}
-                className="w-full bg-gradient-to-r from-[#A85A32] to-[#8F4824] text-white py-3.5 text-xs font-bold uppercase tracking-widest hover:from-[#BD6B3D] hover:to-[#A85A32] transition-all rounded-xl shadow-lg shadow-black/40 cursor-pointer border border-[#C8A265]/30"
+                className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#A85A32] to-[#C87D4B] hover:from-[#C8A265] hover:to-[#A85A32] text-white px-7 py-4 rounded-full text-xs font-extrabold uppercase tracking-[0.18em] transition-all shadow-xl shadow-[#A85A32]/25 hover:scale-[1.02] cursor-pointer"
               >
-                BOOK FREE CONSULTATION
+                <span>Book Free Consultation</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
+              <a
+                href="tel:+919361915774"
+                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-[#FAFAF8] border border-white/15 hover:border-[#C8A265]/50 px-6 py-4 rounded-full text-xs font-bold uppercase tracking-[0.15em] transition-all"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#C8A265]" />
+                <span>+91 93619 15774</span>
+              </a>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-[#DED6C9]/50 gap-4">
-            <p>&copy; {new Date().getFullYear()} Nüform Interior Designs & Constructions. All rights reserved.</p>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-[#C8A265] transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-[#C8A265] transition-colors">Terms of Service</a>
+          {/* Main Structured Studio Links Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-14 border-b border-white/10">
+            {/* Brand Column */}
+            <div className="lg:col-span-4 space-y-5">
+              <Link href="/" className="inline-block group">
+                <img
+                  src="/images/logo_light.png"
+                  alt="Nüform - Interior Designs & Constructions"
+                  className="h-24 sm:h-28 w-auto object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
+                />
+              </Link>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#C9C1B6]/90 max-w-sm">
+                End-to-end interior architecture, exterior facade engineering &amp; acoustic fit-outs in Chennai. Built to inspire beyond the surface.
+              </p>
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+                <span className="w-2 h-2 rounded-full bg-[#C8A265]" />
+                <span className="text-[#C9C1B6]">Lead Architect:</span>
+                <span className="font-semibold text-[#FAFAF8]">Ranjith Parameswaran</span>
+              </div>
+            </div>
+
+            {/* Specializations Column */}
+            <div className="lg:col-span-3">
+              <h4 className="font-mono text-[10px] font-bold text-[#C8A265] uppercase tracking-[0.22em] mb-5">
+                Architectural Disciplines
+              </h4>
+              <ul className="space-y-3 text-xs text-[#DED6C9]/85">
+                {[
+                  { href: "/modular-kitchen", label: "Modular Kitchens (6 Types)" },
+                  { href: "/false-ceiling", label: "False Ceilings & Lighting" },
+                  { href: "/aluminium-work", label: "Aluminium Work & Partitions" },
+                  { href: "/toughened-glass", label: "Toughened Glass Systems" },
+                  { href: "/soundproofing-studio", label: "Soundproofing & Studios" },
+                  { href: "/acp-cladding", label: "ACP Cladding & Facades" },
+                  { href: "/pvc-upvc-works", label: "PVC & uPVC Works" },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1.5 hover:text-[#C8A265] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#C8A265]" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Quick Navigation */}
+            <div className="lg:col-span-2">
+              <h4 className="font-mono text-[10px] font-bold text-[#C8A265] uppercase tracking-[0.22em] mb-5">
+                Explore Studio
+              </h4>
+              <ul className="space-y-3 text-xs text-[#DED6C9]/85">
+                <li>
+                  <Link href="/#four-d-showcase" className="hover:text-[#C8A265] transition-colors">
+                    4D Spatial Showcase
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#gallery" className="hover:text-[#C8A265] transition-colors">
+                    Executed Works Gallery
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenConsultation("Free Consultation")}
+                    className="hover:text-[#C8A265] transition-colors cursor-pointer text-left"
+                  >
+                    Free 45-Min Consultation
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Experience Center Card */}
+            <div className="lg:col-span-3">
+              <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-5 space-y-4">
+                <div>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8A265] block mb-1">
+                    Experience Studio
+                  </span>
+                  <h4 className="font-serif text-lg text-[#FAFAF8]">
+                    Anna Nagar, Chennai
+                  </h4>
+                </div>
+
+                <ul className="space-y-3 text-xs text-[#DED6C9]/90">
+                  <li className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#C8A265] shrink-0 mt-0.5" />
+                    <span>No.62, A-Block, 11th Street, 2nd Avenue, Anna Nagar, Chennai &ndash; 600102</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-[#C8A265] shrink-0" />
+                    <a href="tel:+919361915774" className="hover:text-white transition-colors font-medium">
+                      +91 93619 15774
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Mail className="w-4 h-4 text-[#C8A265] shrink-0" />
+                    <a href="mailto:info@nuforminteriors.com" className="hover:text-white transition-colors truncate">
+                      info@nuforminteriors.com
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Clock className="w-4 h-4 text-[#C8A265] shrink-0" />
+                    <span className="text-[#C9C1B6]/80">Mon &ndash; Sat &middot; 10:00 AM &ndash; 7:30 PM</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Globe className="w-4 h-4 text-[#C8A265] shrink-0" />
+                    <a
+                      href="https://www.nuforminteriors.com"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-white transition-colors"
+                    >
+                      www.nuforminteriors.com
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Signature Architectural Wordmark & Legal Row */}
+          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-[#DED6C9]/55 gap-4">
+            <p>&copy; {new Date().getFullYear()} Nüform Interior Designs &amp; Constructions. Crafted in Chennai.</p>
+            <div className="flex items-center gap-6 font-mono uppercase tracking-wider text-[10px]">
+              <a href="#four-d-showcase" className="hover:text-[#C8A265] transition-colors">Top &uarr;</a>
+              <a href="#gallery" className="hover:text-[#C8A265] transition-colors">Portfolio</a>
               <a href="#contact" className="hover:text-[#C8A265] transition-colors">Anna Nagar Studio</a>
             </div>
           </div>
