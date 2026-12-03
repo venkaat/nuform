@@ -19,7 +19,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     shortDesc: "Ergonomic island setups, seamless quartz countertops & soft-close Blum hardware.",
     fullDesc: "Precision German CNC joinery, moisture-resistant acrylic & PU finishes, seamless quartz waterfall islands, and custom pantry pullouts.",
     tag: "SIGNATURE",
-    image: "/images/luxury_kitchen_suite.jpg",
+    image: "/images/Kitchen/IMG_20251031_125838.jpg",
   },
   {
     id: "tv-unit-wall-panelling",
@@ -49,7 +49,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     shortDesc: "Gypsum cove ceiling, magnetic architectural tracks & smart dimmable scene LEDs.",
     fullDesc: "Seamless acoustic false ceilings, recessed continuous 3000K cove glow, magnetic snap-in spot fixtures & smartphone app scene automation.",
     tag: "LIGHTING",
-    image: "/images/cat_bathroom.jpg",
+    image: "/images/Falls_ceiling/IMG_1648.jpg",
   },
   {
     id: "home-theatre",
@@ -91,7 +91,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     shortDesc: "High-grade Aluminium Composite Panel facade cladding for luxury villas & towers.",
     fullDesc: "Weatherproof, fire-retardant PVDF exterior wall cladding, wooden texture panels, 3D parametric facade geometric designs & seamless jointing.",
     tag: "FACADE",
-    image: "/images/urban_loft.jpg",
+    image: "/images/acp_cladding/IMG_2804.jpg",
   },
   {
     id: "structural-glazing",
@@ -101,7 +101,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     shortDesc: "Spider glazing, curtain wall systems & structural exterior glass engineering.",
     fullDesc: "UV-reflective architectural curtain glass facades, stainless steel spider fitting systems, sound-dampening laminate glass & modern commercial frontages.",
     tag: "GLAZING",
-    image: "/images/cafe_front_view.jpg",
+    image: "/images/acp_cladding/IMG_2802.jpg",
   },
   {
     id: "sign-boards",
@@ -111,7 +111,7 @@ export const CLIENT_SERVICES: ServiceItem[] = [
     shortDesc: "3D acrylic LED channel letters, metal backlit signage & brass entrance logos.",
     fullDesc: "Precision laser-cut brass, stainless steel, and edge-lit acrylic signage with weatherproof Samsung LED modules for corporate & luxury villa entrances.",
     tag: "SIGNAGE",
-    image: "/images/cafe_dining_wide.jpg",
+    image: "/images/acp_cladding/IMG_20260419_070131.jpg",
   },
   {
     id: "exterior-roofing",

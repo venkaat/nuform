@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Header from "@/components/Header";
+import FourDServiceBlock from "@/components/FourDServiceBlock";
 import CinematicHero from "@/components/CinematicHero";
 import TransformationSplitSlider from "@/components/TransformationSplitSlider";
-import CostEstimator from "@/components/CostEstimator";
 import ArchitecturalShowcase from "@/components/ArchitecturalShowcase";
 import CuratedPortfolio from "@/components/CuratedPortfolio";
 import ServicesSection from "@/components/ServicesSection";
@@ -68,6 +68,9 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="flex-1">
+        {/* 4D Rotating Architectural Block Showcase directly beneath the menu */}
+        <FourDServiceBlock onOpenConsultation={handleOpenConsultation} />
+
         {/* Full-Bleed Cinematic Hero with 4 photorealistic architectural suites */}
         <CinematicHero
           onOpenConsultation={handleOpenConsultation}
@@ -78,11 +81,6 @@ export default function Home() {
 
         {/* Interactive Before & After Transformation Slider (Left Unfurnished vs Right Furnished) */}
         <TransformationSplitSlider
-          onOpenConsultation={handleOpenConsultation}
-        />
-
-        {/* Interactive 3D Spatial Cost & Style Estimator */}
-        <CostEstimator
           onOpenConsultation={handleOpenConsultation}
         />
 
@@ -197,6 +195,7 @@ export default function Home() {
       />
 
       <ConsultationModal
+        key={`${selectedService}-${selectedDesigner}-${isConsultationOpen}`}
         isOpen={isConsultationOpen}
         onClose={() => setIsConsultationOpen(false)}
         initialService={selectedService}

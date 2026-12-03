@@ -148,14 +148,6 @@ export default function Header({
               </div>
             )}
           </div>
-
-          <a
-            href="#estimator"
-            className="px-3.5 py-2 rounded-full hover:bg-[#F7F6F2] hover:text-[#A85A32] transition-all uppercase flex items-center gap-1.5 text-[#A85A32]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#A85A32] animate-pulse" />
-            ESTIMATOR
-          </a>
         </nav>
 
         {/* ── MOBILE LEFT: MENU TOGGLE ── */}
@@ -235,7 +227,6 @@ export default function Header({
           <nav className="flex flex-col space-y-3 font-bold text-xs tracking-widest uppercase text-[#121110]">
             <a href="#projects" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">SPACES</a>
             <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">SERVICES</a>
-            <a href="#estimator" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5 text-[#A85A32]">ESTIMATOR</a>
             <a href="#craft" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">CRAFT STANDARDS</a>
             <a href="#ritual" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">THE RITUAL</a>
             <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#A85A32] transition-colors py-1.5">STUDIO</a>

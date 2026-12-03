@@ -156,6 +156,12 @@ export default function ConsultationModal({
                       </option>
                     ))}
                   </optgroup>
+                  {formData.service &&
+                    !CLIENT_SERVICES.some((s) => s.title === formData.service) && (
+                      <optgroup label="── Selected Discipline ──">
+                        <option value={formData.service}>{formData.service}</option>
+                      </optgroup>
+                    )}
                 </select>
               </div>
 

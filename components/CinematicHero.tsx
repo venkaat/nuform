@@ -115,7 +115,7 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full min-h-[94vh] lg:min-h-screen bg-[#FAFAF8] text-[#121110] overflow-hidden flex flex-col justify-between pt-24 sm:pt-28 pb-8"
+      className="relative w-full min-h-[88vh] lg:min-h-[92vh] bg-[#FAFAF8] text-[#121110] overflow-hidden flex flex-col justify-between pt-12 sm:pt-16 pb-8"
     >
       {/* AMBIENT BACKGROUND GLOWS */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#C8A265]/10 rounded-full blur-3xl pointer-events-none" />

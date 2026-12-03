@@ -176,7 +176,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id as "all" | "interior" | "exterior" | "curtains")}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeTab === tab.id
                   ? "bg-[#121110] text-white shadow-md scale-105"
@@ -196,30 +196,40 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
               <div
                 key={service.id}
                 onClick={() => onSelectService(service.title)}
-                className="bg-[#FAFAF8] border border-[#EAE7E1] rounded-3xl p-6.5 hover:border-[#A85A32]/60 hover:bg-white transition-all duration-300 group cursor-pointer hover:shadow-xl flex flex-col justify-between hover:-translate-y-1.5"
+                className="bg-[#FAFAF8] border border-[#EAE7E1] rounded-3xl overflow-hidden hover:border-[#A85A32]/60 hover:bg-white transition-all duration-300 group cursor-pointer hover:shadow-xl flex flex-col justify-between hover:-translate-y-1.5"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#EAE7E1] flex items-center justify-center text-[#121110] group-hover:bg-[#121110] group-hover:text-white transition-all shadow-xs group-hover:scale-105">
-                      <IconComp className="w-6 h-6" />
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md border border-[#EAE7E1] flex items-center justify-center text-[#121110] group-hover:bg-[#121110] group-hover:text-white transition-all shadow-xs">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#A85A32] bg-white/95 backdrop-blur-md border border-[#EAE7E1] px-3 py-1 rounded-full shadow-xs">
+                        {service.tag}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#A85A32] bg-white border border-[#EAE7E1] px-3 py-1 rounded-full shadow-xs">
-                      {service.tag}
-                    </span>
                   </div>
 
-                  <span className="text-[10px] text-[#66615B] uppercase tracking-widest font-semibold block mb-1">
-                    {service.categoryLabel}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#121110] group-hover:text-[#A85A32] transition-colors mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs text-[#66615B] leading-relaxed font-normal">
-                    {service.fullDesc}
-                  </p>
+                  <div className="p-6 pb-0">
+                    <span className="text-[10px] text-[#66615B] uppercase tracking-widest font-semibold block mb-1">
+                      {service.categoryLabel}
+                    </span>
+                    <h3 className="text-lg font-bold text-[#121110] group-hover:text-[#A85A32] transition-colors mb-2">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs text-[#66615B] leading-relaxed font-normal">
+                      {service.fullDesc}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#EAE7E1] flex items-center justify-between text-xs font-bold text-[#121110] group-hover:text-[#A85A32]">
+                <div className="m-6 mt-5 pt-4 border-t border-[#EAE7E1] flex items-center justify-between text-xs font-bold text-[#121110] group-hover:text-[#A85A32]">
                   <span className="tracking-wider uppercase text-[11px]">BOOK THIS SERVICE</span>
                   <ArrowRight className="w-4 h-4 text-[#A85A32] transform group-hover:translate-x-1.5 transition-transform" />
                 </div>
