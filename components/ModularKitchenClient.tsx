@@ -42,12 +42,12 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
     id: "l-shaped",
     number: "01",
     title: "L-Shaped Modular Kitchen",
-    tagline: "Two Adjacent Walls · Unobstructed Work Triangle",
+    tagline: "Two Adjacent Walls Â· Unobstructed Work Triangle",
     bestFor: "Small to Medium Indian Apartments (2BHK / 3BHK)",
-    dimensions: "Min. 8 ft × 10 ft (approx. 80 sq. ft.)",
-    workTriangle: "Balanced 90° Triangle",
+    dimensions: "Min. 8 ft Ã— 10 ft (approx. 80 sq. ft.)",
+    workTriangle: "Balanced 90Â° Triangle",
     storageLevel: "High (with Corner Units)",
-    image: "/images/modular-kitchen/l-shaped-kitchen.jpg",
+    image: "/images/modular-kitchen/l-shaped-kitchen.webp",
     overview:
       "Utilizing two perpendicular adjoining walls at a right angle, the L-Shaped kitchen is one of the most versatile layouts for modern Indian apartments. It establishes a seamless work triangle connecting the refrigerator, sink, and cooktop while leaving the center of the floor open.",
     indianContext:
@@ -69,16 +69,16 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
     id: "u-shaped",
     number: "02",
     title: "U-Shaped Modular Kitchen",
-    tagline: "Three Adjoining Walls · Maximum Prep & Storage",
+    tagline: "Three Adjoining Walls Â· Maximum Prep & Storage",
     bestFor: "Spacious Indian Villas, Independent Homes & Joint Families",
-    dimensions: "Min. 10 ft × 10 ft (approx. 100 sq. ft.) · 4–5 ft aisle",
+    dimensions: "Min. 10 ft Ã— 10 ft (approx. 100 sq. ft.) Â· 4â€“5 ft aisle",
     workTriangle: "Tight, Minimal-Step Triangle",
     storageLevel: "Maximum Capacity",
-    image: "/images/modular-kitchen/u-shaped-kitchen.jpg",
+    image: "/images/modular-kitchen/u-shaped-kitchen.webp",
     overview:
       "Also known as a Horseshoe kitchen, the U-Shaped layout wraps continuous cabinetry and countertops around three adjoining walls. It creates a self-contained culinary cockpit with unmatched continuous worktop length.",
     indianContext:
-      "Ideal for joint families or homes that stock bulk grains, spices, large handis, kadhais, and multiple countertop appliances—every inch of wall space works hard.",
+      "Ideal for joint families or homes that stock bulk grains, spices, large handis, kadhais, and multiple countertop appliancesâ€”every inch of wall space works hard.",
     pros: [
       "Offers maximum storage capacity and expansive continuous countertop area",
       "Ultra-efficient work triangle with minimal steps between fridge, sink, and hob",
@@ -96,16 +96,16 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
     id: "parallel",
     number: "03",
     title: "Parallel / Galley Modular Kitchen",
-    tagline: "Dual Facing Counters · Strict Wet & Dry Zoning",
+    tagline: "Dual Facing Counters Â· Strict Wet & Dry Zoning",
     bestFor: "Narrow or Rectangular Urban Apartment Kitchens",
-    dimensions: "4–5 ft Central Aisle Clearance Between Counters",
+    dimensions: "4â€“5 ft Central Aisle Clearance Between Counters",
     workTriangle: "Single-Pivot Linear Triangle",
     storageLevel: "High (Zero Dead Corners)",
-    image: "/images/modular-kitchen/parallel-kitchen.jpg",
+    image: "/images/modular-kitchen/parallel-kitchen.webp",
     overview:
       "Consisting of two long, parallel counters facing each other across a straight central aisle, the Galley layout is prized by professional chefs and Indian households alike for its pure ergonomic speed.",
     indianContext:
-      "Separates the kitchen cleanly into Wet and Dry zones—placing the sink and chopping station on one counter and the heavy gas stove, chimney, and tall pantry on the opposing counter.",
+      "Separates the kitchen cleanly into Wet and Dry zonesâ€”placing the sink and chopping station on one counter and the heavy gas stove, chimney, and tall pantry on the opposing counter.",
     pros: [
       "Ultimate ergonomic efficiency where every zone is just a single pivot away",
       "Clear Wet vs. Dry division minimizes clutter during elaborate Indian meals",
@@ -123,12 +123,12 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
     id: "straight",
     number: "04",
     title: "Straight (Single-Wall) Modular Kitchen",
-    tagline: "Single-Wall Precision · Compact Urban Efficiency",
+    tagline: "Single-Wall Precision Â· Compact Urban Efficiency",
     bestFor: "Studio Apartments, 1BHK Flats & Loft Spaces",
-    dimensions: "8–12 ft Linear Wall Run · Minimal Floor Footprint",
-    workTriangle: "Linear Sequence (Fridge → Sink → Hob)",
+    dimensions: "8â€“12 ft Linear Wall Run Â· Minimal Floor Footprint",
+    workTriangle: "Linear Sequence (Fridge â†’ Sink â†’ Hob)",
     storageLevel: "Compact (Expandable Vertically)",
-    image: "/images/modular-kitchen/straight-kitchen.jpg",
+    image: "/images/modular-kitchen/straight-kitchen.webp",
     overview:
       "All base cabinets, overhead storage, sink, cooktop, and appliances are aligned seamlessly along a single wall. When square footage is at an absolute premium, a Straight kitchen keeps everything within arm's reach while keeping the room airy.",
     indianContext:
@@ -150,14 +150,14 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
     id: "open",
     number: "05",
     title: "Open Modular Kitchen",
-    tagline: "Zero Partition Walls · Social Living Integration",
+    tagline: "Zero Partition Walls Â· Social Living Integration",
     bestFor: "Modern Open-Concept Urban Apartments & Entertaining Homes",
     dimensions: "Flexible Shared Living-Dining Footprint (L-Shape + Peninsula)",
     workTriangle: "Connected Social Triangle",
     storageLevel: "Medium to High",
-    image: "/images/modular-kitchen/open-kitchen.jpg",
+    image: "/images/modular-kitchen/open-kitchen.webp",
     overview:
-      "Eliminating full structural partition walls, an Open Modular Kitchen merges seamlessly into the living and dining areas—often anchored by a refined peninsula counter that subtly defines the cooking boundary.",
+      "Eliminating full structural partition walls, an Open Modular Kitchen merges seamlessly into the living and dining areasâ€”often anchored by a refined peninsula counter that subtly defines the cooking boundary.",
     indianContext:
       "Makes compact urban homes look dramatically larger, brighter, and more welcoming while allowing the cook to converse effortlessly with family and guests.",
     pros: [
@@ -170,19 +170,19 @@ const KITCHEN_LAYOUTS: KitchenLayoutType[] = [
       "Indian tadka smoke and spice aromas travel easily without high-capacity extraction",
     ],
     nuformTip:
-      "Specify a 1200+ m³/hr baffle-filter auto-clean chimney and concealed pocket-door tall units so spices and small appliances tuck cleanly out of sight.",
+      "Specify a 1200+ mÂ³/hr baffle-filter auto-clean chimney and concealed pocket-door tall units so spices and small appliances tuck cleanly out of sight.",
     consultationTopic: "Modular Kitchen (Open Plan)",
   },
   {
     id: "island",
     number: "06",
     title: "Island Modular Kitchen",
-    tagline: "Monolithic Centerpiece · Luxury Prep & Dining Hub",
+    tagline: "Monolithic Centerpiece Â· Luxury Prep & Dining Hub",
     bestFor: "Large Luxury Villas, Penthouses & Expansive Open Plans",
-    dimensions: "Min. 12 ft × 10 ft · 3.5–4 ft Clearance Around Island",
+    dimensions: "Min. 12 ft Ã— 10 ft Â· 3.5â€“4 ft Clearance Around Island",
     workTriangle: "Multi-Zone Social Triangle",
     storageLevel: "Ultra-High (Wall + Under-Island)",
-    image: "/images/modular-kitchen/island-kitchen.jpg",
+    image: "/images/modular-kitchen/island-kitchen.webp",
     overview:
       "Combining a primary wall layout (L-shaped or straight) with a freestanding central island counter, the Island Modular Kitchen delivers pinnacle architectural prestige and unmatched functional versatility.",
     indianContext:
@@ -234,7 +234,7 @@ export default function ModularKitchenClient() {
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#66615B] hover:text-[#A85A32] transition-colors mb-6"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Nüform Home</span>
+              <span>Back to NÃ¼form Home</span>
             </Link>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -266,7 +266,7 @@ export default function ModularKitchenClient() {
                       href={`#${layout.id}`}
                       className="px-3.5 py-2 rounded-full bg-white hover:bg-[#121110] hover:text-white border border-[#EAE7E1] text-[11px] font-extrabold uppercase tracking-wider text-[#121110] transition-all shadow-2xs"
                     >
-                      {layout.number} · {layout.title.replace(" Modular Kitchen", "")}
+                      {layout.number} Â· {layout.title.replace(" Modular Kitchen", "")}
                     </a>
                   ))}
                 </div>
@@ -276,7 +276,7 @@ export default function ModularKitchenClient() {
               <div className="lg:col-span-5 bg-[#121110] text-white rounded-3xl p-6 sm:p-8 border border-[#2E2924] shadow-2xl space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C8A265]">
-                    NÜFORM CULINARY STANDARDS
+                    NÃœFORM CULINARY STANDARDS
                   </span>
                   <Triangle className="w-4 h-4 text-[#C8A265]" />
                 </div>
@@ -340,6 +340,8 @@ export default function ModularKitchenClient() {
                       <img
                         src={layout.image}
                         alt={layout.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -386,7 +388,7 @@ export default function ModularKitchenClient() {
                   >
                     <div>
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#A85A32] block mb-1.5">
-                        LAYOUT {layout.number} · {layout.workTriangle.toUpperCase()}
+                        LAYOUT {layout.number} Â· {layout.workTriangle.toUpperCase()}
                       </span>
                       <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#121110] leading-tight">
                         {layout.title}
@@ -438,7 +440,7 @@ export default function ModularKitchenClient() {
                     <div className="bg-[#121110] text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
                         <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#C8A265] block">
-                          NÜFORM ARCHITECT TIP
+                          NÃœFORM ARCHITECT TIP
                         </span>
                         <p className="text-xs text-[#EBE5DA]/90 leading-relaxed">
                           {layout.nuformTip}
@@ -533,7 +535,7 @@ export default function ModularKitchenClient() {
         <section className="py-16 bg-[#121110] text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
             <span className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#C8A265] block">
-              45-DAY TURNKEY EXECUTION · ANNA NAGAR STUDIO
+              45-DAY TURNKEY EXECUTION Â· ANNA NAGAR STUDIO
             </span>
             <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight">
               Not Sure Which Layout Fits Your Floor Plan?
@@ -554,7 +556,7 @@ export default function ModularKitchenClient() {
                 href="/"
                 className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition-all"
               >
-                Explore All Nüform Services
+                Explore All NÃ¼form Services
               </Link>
             </div>
           </div>

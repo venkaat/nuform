@@ -48,116 +48,116 @@ const FOUR_D_SERVICES: DimensionService[] = [
     dimension: "D1",
     title: "Modular Kitchen",
     subtitle: "Quartz Counters, Gola Profiles & Soft-Close Cabinetry",
-    tag: "01 · CULINARY ARCHITECTURE",
+    tag: "01 Â· CULINARY ARCHITECTURE",
     description:
       "Custom modular kitchens built with moisture-resistant marine ply, sleek Gola handleless profiles, tinted glass uppers, and seamless marble & granite countertops.",
     specs: ["Handleless Gola Finish", "Tinted Glass Uppers", "Quartz & Granite Tops"],
     images: [
       {
-        src: "/images/Kitchen/IMG_20251031_125838.jpg",
+        src: "/images/Kitchen/IMG_20251031_125838.webp",
         caption: "Tinted Glass & Quartz Counter",
       },
       {
-        src: "/images/Kitchen/IMG_20251031_130032.jpg",
+        src: "/images/Kitchen/IMG_20251031_130032.webp",
         caption: "Floating Oak Shelving & Marble",
       },
       {
-        src: "/images/Kitchen/IMG_20251206_111724.jpg",
+        src: "/images/Kitchen/IMG_20251206_111724.webp",
         caption: "Matte Handleless Gola Kitchen",
       },
       {
-        src: "/images/Kitchen/IMG_20251206_111726.jpg",
+        src: "/images/Kitchen/IMG_20251206_111726.webp",
         caption: "L-Shape Granite Culinary Suite",
       },
     ],
     consultationService: "Modular Kitchen",
     pageHref: "/modular-kitchen",
     icon: ChefHat,
-    accentLabel: "FACE 0°",
+    accentLabel: "FACE 0Â°",
   },
   {
     id: "false-ceiling",
     dimension: "D2",
     title: "False Ceiling",
     subtitle: "3000K Cove Gypsum, Matte Charcoal & Hanging Grids",
-    tag: "02 · LUMINOUS VOLUMES",
+    tag: "02 Â· LUMINOUS VOLUMES",
     description:
       "Architectural gypsum and commercial ceiling designs engineered with continuous warm 3000K cove illumination, recessed spotlights, and custom decorative ceiling grids.",
     specs: ["3000K Recessed Cove", "Gypsum & Acoustic Grid", "Flush Architectural Spots"],
     images: [
       {
-        src: "/images/Falls_ceiling/IMG_1648.jpg",
+        src: "/images/Falls_ceiling/IMG_1648.webp",
         caption: "3000K Curved Cove Gypsum",
       },
       {
-        src: "/images/Falls_ceiling/IMG_0020.jpg",
+        src: "/images/Falls_ceiling/IMG_0020.webp",
         caption: "Commercial Greenery & Baffles",
       },
       {
-        src: "/images/Falls_ceiling/IMG_20260427_112310.jpg",
+        src: "/images/Falls_ceiling/IMG_20260427_112310.webp",
         caption: "Charcoal Matte Recessed Ceiling",
       },
     ],
     consultationService: "False Ceiling & Lighting Designs",
     pageHref: "/false-ceiling",
     icon: Lightbulb,
-    accentLabel: "FACE 90°",
+    accentLabel: "FACE 90Â°",
   },
   {
     id: "soundproofing",
     dimension: "D3",
     title: "Soundproofing",
     subtitle: "Acoustic PET Felt Walls, Studio Booths & Isolation Doors",
-    tag: "03 · ACOUSTIC SILENCE",
+    tag: "03 Â· ACOUSTIC SILENCE",
     description:
       "High-density acoustic felt panelling, geometric sound absorption arrays, treated ceilings, and sealed acoustic doors crafted for vocal studios and serene interiors.",
     specs: ["Acoustic PET Felt Panels", "Treated Acoustic Ceiling", "Sealed Soundproof Doors"],
     images: [
       {
-        src: "/images/Soundproofing/IMG_2794.jpg",
+        src: "/images/Soundproofing/IMG_2794.webp",
         caption: "Checkerboard Acoustic Felt Room",
       },
       {
-        src: "/images/Soundproofing/IMG_1511.jpg",
+        src: "/images/Soundproofing/IMG_1511.webp",
         caption: "Vocal & Podcast Studio Booth",
       },
       {
-        src: "/images/Soundproofing/IMG_1513.jpg",
+        src: "/images/Soundproofing/IMG_1513.webp",
         caption: "Acoustic Door & Panel Isolation",
       },
     ],
     consultationService: "Soundproofing & Acoustic Isolation",
     pageHref: "/soundproofing-studio",
     icon: Volume2,
-    accentLabel: "FACE 180°",
+    accentLabel: "FACE 180Â°",
   },
   {
     id: "acp-cladding",
     dimension: "D4",
     title: "ACP Cladding",
     subtitle: "Weatherproof Exterior Facades, Glazing & 3D Signage",
-    tag: "04 · EXTERIOR ENVELOPE",
+    tag: "04 Â· EXTERIOR ENVELOPE",
     description:
       "Precision Aluminium Composite Panel storefront cladding paired with structural toughened glass entrances and backlit 3D acrylic channel lettering.",
     specs: ["Weatherproof ACP Panels", "3D Backlit Channel Signs", "Toughened Glass Front"],
     images: [
       {
-        src: "/images/acp_cladding/IMG_2804.jpg",
+        src: "/images/acp_cladding/IMG_2804.webp",
         caption: "Mitham Cafe Red ACP Facade",
       },
       {
-        src: "/images/acp_cladding/IMG_2802.jpg",
+        src: "/images/acp_cladding/IMG_2802.webp",
         caption: "Structural Glass & ACP Front",
       },
       {
-        src: "/images/acp_cladding/IMG_20260419_070131.jpg",
+        src: "/images/acp_cladding/IMG_20260419_070131.webp",
         caption: "Igloo Cold Stone ACP Elevation",
       },
     ],
     consultationService: "ACP Cladding",
     pageHref: "/acp-cladding",
     icon: Building2,
-    accentLabel: "FACE 270°",
+    accentLabel: "FACE 270Â°",
   },
 ];
 
@@ -243,7 +243,7 @@ export default function FourDServiceBlock({
           angleYRef.current += diff * Math.min(1, dt * 7.5);
         }
       } else if (!isPaused && !isHovered && !isDragging && !prefersReducedMotionRef.current) {
-        // Slow continuous architectural orbit (~8.5 deg/s => ~42s per 360°)
+        // Slow continuous architectural orbit (~8.5 deg/s => ~42s per 360Â°)
         angleYRef.current -= dt * 8.5;
       }
 
@@ -274,7 +274,7 @@ export default function FourDServiceBlock({
 
       const normalized = (((-angleYRef.current % 360) + 360) % 360);
       if (angleReadoutRef.current) {
-        angleReadoutRef.current.textContent = `${Math.round(normalized).toString().padStart(3, "0")}°`;
+        angleReadoutRef.current.textContent = `${Math.round(normalized).toString().padStart(3, "0")}Â°`;
       }
 
       if (targetAngleRef.current === null) {
@@ -398,14 +398,14 @@ export default function FourDServiceBlock({
               <span>4D Architectural Monolith</span>
             </span>
             <span className="hidden md:inline-flex px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-white/80 tracking-widest uppercase">
-              {activeService.dimension} / 04 · {activeService.accentLabel}
+              {activeService.dimension} / 04 Â· {activeService.accentLabel}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-white/80">
               <MoveHorizontal className="w-3.5 h-3.5 text-[#C8A265]" />
-              <span>Drag to spin · Hover to pause</span>
+              <span>Drag to spin Â· Hover to pause</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
               <span
@@ -427,7 +427,7 @@ export default function FourDServiceBlock({
               ref={angleReadoutRef}
               className="px-2.5 py-1.5 rounded-full bg-[#C8A265] text-[#121110] font-mono text-[10px] font-black tracking-wider"
             >
-              018°
+              018Â°
             </span>
           </div>
         </div>
@@ -527,7 +527,7 @@ export default function FourDServiceBlock({
                   </div>
                   <div className="min-w-0">
                     <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#C8A265] block">
-                      {service.dimension} · {service.images.length} PHOTOS
+                      {service.dimension} Â· {service.images.length} PHOTOS
                     </span>
                     <span className="text-xs font-extrabold uppercase tracking-tight block truncate">
                       {service.title}
@@ -616,6 +616,7 @@ export default function FourDServiceBlock({
                     src={facePhoto.src}
                     alt={`${service.title} - ${facePhoto.caption}`}
                     draggable={false}
+                    decoding="async"
                     className="w-full h-full object-cover object-center transition-all duration-700"
                     style={{
                       filter: isFront
@@ -628,7 +629,7 @@ export default function FourDServiceBlock({
 
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
                     <span className="px-2.5 py-1 rounded-full bg-[#121110]/85 backdrop-blur-md border border-[#C8A265]/40 text-[9px] font-extrabold uppercase tracking-widest text-[#C8A265]">
-                      {service.dimension} · {currentFacePhotoIdx + 1}/{service.images.length}
+                      {service.dimension} Â· {currentFacePhotoIdx + 1}/{service.images.length}
                     </span>
                     <div className="w-7 h-7 rounded-full bg-[#121110]/85 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#C8A265]">
                       <Icon className="w-3.5 h-3.5" />
@@ -671,7 +672,7 @@ export default function FourDServiceBlock({
             >
               <div className="w-3/4 h-3/4 rounded-lg border border-dashed border-[#C8A265]/30 flex items-center justify-center">
                 <span className="text-[10px] font-mono uppercase tracking-[0.35em] text-[#C8A265]/65">
-                  NÜFORM · 4D
+                  NÃœFORM Â· 4D
                 </span>
               </div>
             </div>

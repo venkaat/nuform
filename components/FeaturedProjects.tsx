@@ -16,7 +16,7 @@ export default function FeaturedProjects({ onOpenConsultation }: FeaturedProject
           <div className="lg:col-span-4 relative group overflow-hidden rounded-2xl min-h-[340px] flex flex-col justify-end p-7 text-white bg-black border border-emerald-500/20 shadow-md">
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: "url('/images/urban_loft.jpg')" }}
+              style={{ backgroundImage: "url('/images/urban_loft.webp')" }}
             />
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#071913]/95 via-[#071913]/40 to-transparent" />
@@ -41,7 +41,7 @@ export default function FeaturedProjects({ onOpenConsultation }: FeaturedProject
           <div className="lg:col-span-4 relative group overflow-hidden rounded-2xl min-h-[340px] flex flex-col justify-end p-7 text-white bg-black border border-emerald-500/20 shadow-md">
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: "url('/images/smart_home.jpg')" }}
+              style={{ backgroundImage: "url('/images/smart_home.webp')" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071913]/95 via-[#071913]/40 to-transparent" />
 
@@ -65,7 +65,7 @@ export default function FeaturedProjects({ onOpenConsultation }: FeaturedProject
           <div className="lg:col-span-4 relative group overflow-hidden rounded-2xl min-h-[340px] flex flex-col justify-end p-7 text-white bg-black border border-emerald-500/20 shadow-md">
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: "url('/images/ranjith_lead_designer.jpg')" }}
+              style={{ backgroundImage: "url('/images/ranjith_lead_designer.webp')" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071913]/95 via-[#071913]/50 to-black/20" />
 
@@ -81,7 +81,7 @@ export default function FeaturedProjects({ onOpenConsultation }: FeaturedProject
                 MEET RANJITH, LEAD DESIGNER
               </span>
               <p className="text-xl sm:text-2xl font-black text-white italic mb-5 leading-snug">
-                “Finding your perfect form.”
+                â€œFinding your perfect form.â€
               </p>
               <button
                 onClick={() => onOpenConsultation("Ranjith - Lead Designer")}

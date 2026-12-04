@@ -41,7 +41,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
         {/* Left: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[380px] lg:min-h-[500px] w-full bg-neutral-900 overflow-hidden group">
           <img
-            src="/images/luxury_living_suite.jpg"
+            src="/images/luxury_living_suite.webp"
             alt="Nuform Bespoke Joinery and Living Architecture"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -64,7 +64,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
           </h3>
 
           <p className="text-sm text-[#66615B] leading-relaxed mb-6 font-medium">
-            All cabinetry, fluted wall louvers, and island joinery are pre-engineered on German automated CNC machinery with 0.1mm micro-precision—ensuring zero dust in your residence and rapid 45-day handover.
+            All cabinetry, fluted wall louvers, and island joinery are pre-engineered on German automated CNC machinery with 0.1mm micro-precisionâ€”ensuring zero dust in your residence and rapid 45-day handover.
           </p>
 
           <div className="space-y-2 mb-8 text-xs text-[#121110] font-semibold">
@@ -100,7 +100,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
         <div className="lg:col-span-5 bg-[#F5F4EE] text-[#121110] flex flex-col justify-center p-8 sm:p-12 lg:p-14 order-2 lg:order-1">
           <div className="inline-flex items-center gap-2 bg-white text-[#A85A32] text-[10px] font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4 self-start border border-[#EAE7E1] shadow-xs">
             <Award className="w-3.5 h-3.5" />
-            <span>LEAD ARCHITECT · RANJITH PARAMESWARAN</span>
+            <span>LEAD ARCHITECT Â· RANJITH PARAMESWARAN</span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight font-sans text-[#121110] leading-tight mb-4">
@@ -108,7 +108,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
           </h3>
 
           <p className="text-sm text-[#66615B] leading-relaxed mb-6 font-medium">
-            “True architectural interior design isn’t about surface decoration; it is the art of sculpting natural light, tactile textures, and ergonomic balance to enrich the rhythm of daily family life.”
+            â€œTrue architectural interior design isnâ€™t about surface decoration; it is the art of sculpting natural light, tactile textures, and ergonomic balance to enrich the rhythm of daily family life.â€
           </p>
 
           <div className="border-l-2 border-[#A85A32] pl-4 py-1 mb-8 text-xs text-[#121110] space-y-1">
@@ -130,7 +130,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
         {/* Right: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[380px] lg:min-h-[500px] w-full bg-neutral-900 order-1 lg:order-2 overflow-hidden group">
           <img
-            src="/images/ranjith_lead_designer.jpg"
+            src="/images/ranjith_lead_designer.webp"
             alt="Ranjith Parameswaran Lead Architect Nuform"
             className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
@@ -145,7 +145,7 @@ export default function ArchitecturalShowcase({ onOpenConsultation }: Architectu
         {/* Left: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[380px] lg:min-h-[500px] w-full bg-neutral-900 overflow-hidden group">
           <img
-            src="/images/luxury_home_theatre.jpg"
+            src="/images/luxury_home_theatre.webp"
             alt="Luxury Acoustic Private Cinema and Smart Automation"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />

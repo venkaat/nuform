@@ -38,10 +38,10 @@ const TRANSFORMATION_PAIRS: TransformationPair[] = [
     title: "Double-Height Penthouse Living Sanctuary",
     location: "Boat Club Road, Chennai",
     roomType: "Living Room Architecture",
-    beforeImg: "/images/raw_unfurnished_living.jpg",
-    afterImg: "/images/luxury_living_suite.jpg",
-    beforeTag: "BEFORE · RAW BARE CONCRETE SHELL",
-    afterTag: "AFTER · 100% HANDCRAFTED BESPOKE SANCTUARY",
+    beforeImg: "/images/raw_unfurnished_living.webp",
+    afterImg: "/images/luxury_living_suite.webp",
+    beforeTag: "BEFORE Â· RAW BARE CONCRETE SHELL",
+    afterTag: "AFTER Â· 100% HANDCRAFTED BESPOKE SANCTUARY",
     beforeSpecs: [
       "Bare concrete structure & screed floor",
       "Exposed electrical conduits & bare wiring",
@@ -52,7 +52,7 @@ const TRANSFORMATION_PAIRS: TransformationPair[] = [
       "Italian Calacatta bookmatched sintered wall",
       "Concealed 3000K cove lighting & magnetic tracks",
       "Acoustic solid teak slat space partitions",
-      "Custom textured bouclé modular lounge seating",
+      "Custom textured bouclÃ© modular lounge seating",
     ],
     turnaround: "42 Days Turnkey Execution",
   },
@@ -61,10 +61,10 @@ const TRANSFORMATION_PAIRS: TransformationPair[] = [
     title: "Monolithic Gourmet Island Culinary Suite",
     location: "Anna Nagar, Chennai",
     roomType: "Modular Kitchen Architecture",
-    beforeImg: "/images/raw_unfurnished_kitchen.jpg",
-    afterImg: "/images/luxury_kitchen_suite.jpg",
-    beforeTag: "BEFORE · RAW UNPLASTERED BRICK & PIPES",
-    afterTag: "AFTER · GERMAN BLUM & CALACATTA MONOLITH",
+    beforeImg: "/images/raw_unfurnished_kitchen.webp",
+    afterImg: "/images/luxury_kitchen_suite.webp",
+    beforeTag: "BEFORE Â· RAW UNPLASTERED BRICK & PIPES",
+    afterTag: "AFTER Â· GERMAN BLUM & CALACATTA MONOLITH",
     beforeSpecs: [
       "Rough unplastered walls & exposed pipes",
       "Non-ergonomic floor layout & bare wires",
@@ -269,7 +269,7 @@ export default function TransformationSplitSlider({
           {/* CENTER INSTRUCTION OVERLAY (DISAPPEARS WHEN DRAGGED) */}
           {sliderPos === 50 && (
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 mt-12 z-20 bg-black/75 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-[10px] text-white tracking-widest uppercase pointer-events-none animate-pulse">
-              ◀ Drag to Compare Transformation ▶
+              â—€ Drag to Compare Transformation â–¶
             </div>
           )}
         </div>
@@ -278,7 +278,7 @@ export default function TransformationSplitSlider({
         <div className="mt-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#EAE7E1] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
             <span className="text-[10px] font-extrabold text-[#A85A32] uppercase tracking-widest block">
-              {pair.location} · {pair.turnaround}
+              {pair.location} Â· {pair.turnaround}
             </span>
             <h3 className="text-xl font-bold text-[#121110] uppercase tracking-tight">
               Have a raw flat or bare villa in Chennai ready for transformation?

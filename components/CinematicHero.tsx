@@ -174,12 +174,12 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
               <video
                 ref={videoRef}
                 src="/videos/hero_video.mp4"
-                poster="/images/luxury_living_suite.jpg"
+                poster="/images/luxury_living_suite.webp"
                 autoPlay
                 loop
                 muted={isMuted}
                 playsInline
-                preload="auto"
+                preload="metadata"
                 onCanPlay={handleVideoCanPlay}
                 className="w-full h-full object-cover object-center"
                 style={{
@@ -196,7 +196,7 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
                 </div>
 
                 <div className="bg-[#121110]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-[10px] font-mono text-white/90 shadow-md">
-                  60 FPS · TURNKEY
+                  60 FPS Â· TURNKEY
                 </div>
               </div>
 
@@ -347,7 +347,7 @@ export default function CinematicHero({ onOpenConsultation, onHeroLoaded }: Cine
             },
             {
               id: "hafele",
-              name: "HÄFELE",
+              name: "HÃ„FELE",
               category: "Sliding Systems & Lighting",
               accent: "group-hover:text-[#C8102E]",
               wordmarkClass: "font-sans font-black tracking-[0.12em] text-base",

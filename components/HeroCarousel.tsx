@@ -10,7 +10,7 @@ interface HeroCarouselProps {
 const HERO_SLIDES = [
   {
     id: 1,
-    image: "/images/hero_living_room.jpg",
+    image: "/images/hero_living_room.webp",
     title: "BUILT TO INSPIRE.\nBEYOND THE SURFACE.",
     subtitle: "Luxury Architecture & Contemporary Interior Transformations",
     primaryCta: "EXPLORE RESIDENTIAL",
@@ -18,7 +18,7 @@ const HERO_SLIDES = [
   },
   {
     id: 2,
-    image: "/images/urban_loft.jpg",
+    image: "/images/urban_loft.webp",
     title: "CRAFTED FOR ELEGANCE.\nDEFINED BY FORM.",
     subtitle: "Bespoke Modern Living & High-End Custom Furniture Solutions",
     primaryCta: "EXPLORE PROJECTS",
@@ -26,7 +26,7 @@ const HERO_SLIDES = [
   },
   {
     id: 3,
-    image: "/images/smart_home.jpg",
+    image: "/images/smart_home.webp",
     title: "INTELLIGENT SPACES.\nULTIMATE COMFORT.",
     subtitle: "Smart Home Tech Integration & Architectural Cove Lighting",
     primaryCta: "SMART TECH",

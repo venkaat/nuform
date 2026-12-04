@@ -20,7 +20,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
           Curated Architectural Living
         </h2>
         <p className="mt-3 text-sm text-[#183B30] leading-relaxed">
-          Each residence is treated as an organic sculpture—harmonizing natural lighting, tactile teak woodwork, and bespoke ergonomics.
+          Each residence is treated as an organic sculptureâ€”harmonizing natural lighting, tactile teak woodwork, and bespoke ergonomics.
         </p>
         <div className="w-16 h-1 bg-gradient-to-r from-[#102820] via-[#D4AF37] to-[#2D5E4D] mx-auto mt-4 rounded-full" />
       </div>
@@ -30,7 +30,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
         {/* Left: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 overflow-hidden group">
           <img
-            src="/images/hero_living_room.jpg"
+            src="/images/hero_living_room.webp"
             alt="Luxury Living Room Interior"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -85,7 +85,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
         <div className="lg:col-span-5 bg-[#D2E3D8] text-[#102820] flex flex-col justify-center p-8 sm:p-12 lg:p-14 order-2 lg:order-1">
           <div className="inline-flex items-center gap-2 bg-[#102820] text-[#D4AF37] text-[10px] font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4 self-start shadow-xs">
             <Award className="w-3.5 h-3.5" />
-            <span>LEAD ARCHITECT · RANJITH PARAMESWARAN</span>
+            <span>LEAD ARCHITECT Â· RANJITH PARAMESWARAN</span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight font-sans text-[#102820] leading-tight mb-4">
@@ -93,7 +93,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
           </h3>
 
           <p className="text-sm text-[#183B30] leading-relaxed mb-6 font-medium">
-            “True luxury in design isn’t about excess; it’s about finding the perfect harmony of light, proportion, and honest materials tailored to your family.”
+            â€œTrue luxury in design isnâ€™t about excess; itâ€™s about finding the perfect harmony of light, proportion, and honest materials tailored to your family.â€
           </p>
 
           <div className="border-l-2 border-[#102820]/30 pl-4 py-1 mb-8 text-xs text-[#102820]/80 italic">
@@ -114,7 +114,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
         {/* Right: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 order-1 lg:order-2 overflow-hidden group">
           <img
-            src="/images/ranjith_lead_designer.jpg"
+            src="/images/ranjith_lead_designer.webp"
             alt="Ranjith Lead Designer"
             className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
@@ -129,7 +129,7 @@ export default function StarbucksSplitGrid({ onOpenConsultation }: StarbucksSpli
         {/* Left: Image (7 cols) */}
         <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px] w-full bg-neutral-900 overflow-hidden group">
           <img
-            src="/images/smart_home.jpg"
+            src="/images/smart_home.webp"
             alt="Smart Home Automation and Mini Theatre"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />

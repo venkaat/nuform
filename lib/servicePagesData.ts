@@ -40,7 +40,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleHighlight: "Luminous Volumes",
     subtitle:
       "Transform flat concrete slabs into sculpted architectural ceilings with recessed 3000K cove illumination, concealed AC ducting, acoustic dampening, and magnetic track lighting.",
-    heroCardEyebrow: "NÜFORM CEILING ENGINEERING",
+    heroCardEyebrow: "NÃœFORM CEILING ENGINEERING",
     heroCardTitle: "Precision Framing & Glare-Free Lighting",
     standards: [
       {
@@ -65,12 +65,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "gypsum-cove",
         number: "01",
         title: "Gypsum Cove False Ceiling",
-        tagline: "Continuous 3000K Indirect Glow · Seamless Finish",
+        tagline: "Continuous 3000K Indirect Glow Â· Seamless Finish",
         bestFor: "Living Rooms, Master Bedrooms & Apartments",
-        specsLabel: "12.5mm Gyproc Board · 4–6 in. Drop",
+        specsLabel: "12.5mm Gyproc Board Â· 4â€“6 in. Drop",
         performanceRating: "Crack-Free Seamless",
-        turnaround: "7–12 Days",
-        image: "/images/Falls_ceiling/IMG_1648.jpg",
+        turnaround: "7â€“12 Days",
+        image: "/images/Falls_ceiling/IMG_1648.webp",
         overview:
           "The gold standard of contemporary Indian residences, Gypsum Cove ceilings drop selectively along room perimeters to house warm indirect LED strips and recessed COB spotlights while preserving central ceiling height.",
         indianContext:
@@ -92,12 +92,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "matte-charcoal",
         number: "02",
         title: "Charcoal Matte & Architectural Spot Ceiling",
-        tagline: "Deep Studio Contrast · Glare-Free Downlights",
+        tagline: "Deep Studio Contrast Â· Glare-Free Downlights",
         bestFor: "Studios, Salons, Executive Offices & Lounges",
-        specsLabel: "Acoustic Gypsum · Deep-Recessed COB",
+        specsLabel: "Acoustic Gypsum Â· Deep-Recessed COB",
         performanceRating: "High Visual Contrast",
-        turnaround: "7–10 Days",
-        image: "/images/Falls_ceiling/IMG_20260427_112310.jpg",
+        turnaround: "7â€“10 Days",
+        image: "/images/Falls_ceiling/IMG_20260427_112310.webp",
         overview:
           "A dark matte architectural ceiling plane paired with precision warm-white downlights focuses visual attention on furniture, feature walls, and fluted wood panels without ceiling glare.",
         indianContext:
@@ -112,19 +112,19 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Requires matte emulsion finish to avoid roller sheen marks",
         ],
         nuformTip:
-          "Pair matte charcoal ceilings with 3000K–4000K CRI-90+ deep-baffled COB downlights for true-to-life skin and material color rendering.",
+          "Pair matte charcoal ceilings with 3000Kâ€“4000K CRI-90+ deep-baffled COB downlights for true-to-life skin and material color rendering.",
         consultationTopic: "False Ceiling & Lighting Designs",
       },
       {
         id: "commercial-greenery",
         number: "03",
         title: "Commercial Greenery & Suspended Grid Ceiling",
-        tagline: "Biophilic Metal Mesh · Cassette AC Integration",
+        tagline: "Biophilic Metal Mesh Â· Cassette AC Integration",
         bestFor: "Cafes, Retail Flagships, Restaurants & Lobbies",
-        specsLabel: "Powder-Coated MS Grid · Acoustic Baffles",
+        specsLabel: "Powder-Coated MS Grid Â· Acoustic Baffles",
         performanceRating: "100% Service Accessible",
-        turnaround: "10–14 Days",
-        image: "/images/Falls_ceiling/IMG_0020.jpg",
+        turnaround: "10â€“14 Days",
+        image: "/images/Falls_ceiling/IMG_0020.webp",
         overview:
           "Combines suspended powder-coated architectural grids, artificial vertical foliage, and floating gypsum canopies around commercial cassette ACs and pendant fixtures.",
         indianContext:
@@ -146,12 +146,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "magnetic-track",
         number: "04",
         title: "Magnetic Track & Double-Height Cove Ceiling",
-        tagline: "Snap-In Modular Fixtures · Penthouse Precision",
+        tagline: "Snap-In Modular Fixtures Â· Penthouse Precision",
         bestFor: "Luxury Living Suites, Penthouses & Art Galleries",
         specsLabel: "48V Low-Voltage Recessed Magnetic Track",
         performanceRating: "Reconfigurable Lighting",
-        turnaround: "12–16 Days",
-        image: "/images/luxury_living_suite.jpg",
+        turnaround: "12â€“16 Days",
+        image: "/images/luxury_living_suite.webp",
         overview:
           "Recessed flush-mounted 48V magnetic tracks let you snap, slide, and swap floodlights, linear bars, and accent spotlights anywhere along the ceiling track without calling an electrician.",
         indianContext:
@@ -173,12 +173,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "acoustic-starlight",
         number: "05",
         title: "Acoustic & Fiber-Optic Starlight Ceiling",
-        tagline: "Sound-Absorbing Micro-Perforations · Cinema Sky",
+        tagline: "Sound-Absorbing Micro-Perforations Â· Cinema Sky",
         bestFor: "Home Theatres, Listening Rooms & Master Suites",
-        specsLabel: "Glasswool Core · 0.85 NRC · PMMA Fibers",
+        specsLabel: "Glasswool Core Â· 0.85 NRC Â· PMMA Fibers",
         performanceRating: "NRC 0.85 Acoustic",
-        turnaround: "14–18 Days",
-        image: "/images/luxury_home_theatre.jpg",
+        turnaround: "14â€“18 Days",
+        image: "/images/luxury_home_theatre.webp",
         overview:
           "Engineered with acoustic backing, dark fabric stretch or perforated panels, and twinkling fiber-optic constellations for zero-reflection cinema immersion.",
         indianContext:
@@ -189,7 +189,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Delivers bespoke programmable starlight ambience",
         ],
         cons: [
-          "Needs minimum 6–8 inch ceiling plenum depth for acoustic wool & Atmos speakers",
+          "Needs minimum 6â€“8 inch ceiling plenum depth for acoustic wool & Atmos speakers",
           "Specialized installation by acoustic & lighting technicians",
         ],
         nuformTip:
@@ -206,7 +206,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleHighlight: "Euro-Groove Systems",
     subtitle:
       "Precision-extruded slimline architectural aluminium doors, balcony sliders, acoustic glass partitions, and weather-sealed windows engineered for Chennai's coastal climate.",
-    heroCardEyebrow: "NÜFORM METAL FABRICATION",
+    heroCardEyebrow: "NÃœFORM METAL FABRICATION",
     heroCardTitle: "Corrosion-Proof Slimline Extrusions",
     standards: [
       {
@@ -231,19 +231,19 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "slimline-sliders",
         number: "01",
         title: "Slimline Balcony & Patio Sliding Doors",
-        tagline: "20mm Interlock Profiles · Flush Floor Tracks",
+        tagline: "20mm Interlock Profiles Â· Flush Floor Tracks",
         bestFor: "Villas, Penthouse Terraces & Living Room Balconies",
-        specsLabel: "18–22mm Slim Interlock · Up to 12ft Height",
+        specsLabel: "18â€“22mm Slim Interlock Â· Up to 12ft Height",
         performanceRating: "Coastal Grade Anodized",
-        turnaround: "14–21 Days",
-        image: "/images/services/aluminium-sliding.jpg",
+        turnaround: "14â€“21 Days",
+        image: "/images/services/aluminium-sliding.webp",
         overview:
           "Ultra-slim anodized black or champagne aluminium frames carry towering toughened or double-glazed glass panels smoothly on stainless-steel concealed bearings.",
         indianContext:
-          "Withstands Chennai's high wind loads and coastal salt air without warping, swelling, or rusting—while seamlessly connecting living rooms to gardens and balconies.",
+          "Withstands Chennai's high wind loads and coastal salt air without warping, swelling, or rustingâ€”while seamlessly connecting living rooms to gardens and balconies.",
         pros: [
           "Expansive unobstructed glass views with minimal metal frame visual clutter",
-          "Effortless fingertip glide even on massive 10–12 ft tall glass shutters",
+          "Effortless fingertip glide even on massive 10â€“12 ft tall glass shutters",
           "Recessed flush floor tracks prevent tripping hazards",
         ],
         cons: [
@@ -258,12 +258,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "office-partitions",
         number: "02",
         title: "Acoustic Aluminium & Glass Partitions",
-        tagline: "Slim Grid Mullions · 38–42 dB Sound Isolation",
+        tagline: "Slim Grid Mullions Â· 38â€“42 dB Sound Isolation",
         bestFor: "Home Offices, Corporate Cabins & Conference Rooms",
-        specsLabel: "45mm / 80mm Slim Profile · Double Glazing",
-        performanceRating: "STC 38–42 Acoustic",
-        turnaround: "10–14 Days",
-        image: "/images/cat_workspace.jpg",
+        specsLabel: "45mm / 80mm Slim Profile Â· Double Glazing",
+        performanceRating: "STC 38â€“42 Acoustic",
+        turnaround: "10â€“14 Days",
+        image: "/images/cat_workspace.webp",
         overview:
           "Modular demountable aluminium frames fitted with laminated or double-glazed acoustic glass divide workspaces visually without sacrificing natural light.",
         indianContext:
@@ -285,12 +285,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "wardrobe-profiles",
         number: "03",
         title: "Anodized Wardrobe & Kitchen Glass Profiles",
-        tagline: "Zero-Handle Edge Pulls · Fluted & Tinted Glass",
+        tagline: "Zero-Handle Edge Pulls Â· Fluted & Tinted Glass",
         bestFor: "Walk-In Wardrobes, Crockery Units & Upper Cabinets",
         specsLabel: "19mm / 22mm Brushed Gold, Black & Rose Profiles",
         performanceRating: "Concealed Soft-Close",
-        turnaround: "10–15 Days",
-        image: "/images/luxury_master_bedroom.jpg",
+        turnaround: "10â€“15 Days",
+        image: "/images/luxury_master_bedroom.webp",
         overview:
           "Precision-mitered aluminium shutter frames encase bronze, grey-tinted, or fluted architectural glass for luxury walk-in closets and modular kitchen uppers.",
         indianContext:
@@ -312,16 +312,16 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "casement-windows",
         number: "04",
         title: "Euro-Groove Casement & Thermal-Break Windows",
-        tagline: "Multi-Point Locking · Heat & Dust Barrier",
+        tagline: "Multi-Point Locking Â· Heat & Dust Barrier",
         bestFor: "Bedrooms, Street-Facing Homes & High-Rise Flats",
-        specsLabel: "Thermal-Break Polyamide Strip · DGU Glass",
+        specsLabel: "Thermal-Break Polyamide Strip Â· DGU Glass",
         performanceRating: "Up to 35% AC Savings",
-        turnaround: "14–18 Days",
-        image: "/images/cat_outdoor.jpg",
+        turnaround: "14â€“18 Days",
+        image: "/images/cat_outdoor.webp",
         overview:
           "European Euro-groove casement windows clamp tightly against dual EPDM compression gaskets using multi-point espagnolette locks, sealing out traffic noise and heat.",
         indianContext:
-          "Dramatically cuts Chennai summer heat transfer and traffic dust—reducing air-conditioning load while resisting cyclonic wind pressure.",
+          "Dramatically cuts Chennai summer heat transfer and traffic dustâ€”reducing air-conditioning load while resisting cyclonic wind pressure.",
         pros: [
           "Superior air-tightness and acoustic damping compared to sliding windows",
           "100% window opening for maximum natural cross-ventilation",
@@ -339,12 +339,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "louvers-pergolas",
         number: "05",
         title: "Architectural Aluminium Louvers & Pergolas",
-        tagline: "Wood-Grain Powder Finish · Sun & Rain Control",
+        tagline: "Wood-Grain Powder Finish Â· Sun & Rain Control",
         bestFor: "Balconies, Terrace Sit-Outs, Facades & Stairwells",
-        specsLabel: "50×50 / 100×50mm Extruded Fins · Motorized Option",
+        specsLabel: "50Ã—50 / 100Ã—50mm Extruded Fins Â· Motorized Option",
         performanceRating: "20-Year Weatherproof",
-        turnaround: "12–18 Days",
-        image: "/images/hero_living_room.jpg",
+        turnaround: "12â€“18 Days",
+        image: "/images/hero_living_room.webp",
         overview:
           "Extruded aluminium fins in realistic teak wood-grain sublimation or matte charcoal create striking privacy screens, sun-breakers, and weatherproof terrace pergolas.",
         indianContext:
@@ -371,12 +371,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleLine1: "Toughened Glass &",
     titleHighlight: "Structural Glazing",
     subtitle:
-      "Architectural 10mm–12mm Saint-Gobain tempered and PVB-laminated safety glass engineered for frameless shower enclosures, floating railings, acoustic partitions, and storefronts.",
-    heroCardEyebrow: "NÜFORM GLASS CRAFT",
-    heroCardTitle: "4–5x Stronger Tempered Safety Precision",
+      "Architectural 10mmâ€“12mm Saint-Gobain tempered and PVB-laminated safety glass engineered for frameless shower enclosures, floating railings, acoustic partitions, and storefronts.",
+    heroCardEyebrow: "NÃœFORM GLASS CRAFT",
+    heroCardTitle: "4â€“5x Stronger Tempered Safety Precision",
     standards: [
       {
-        title: "Saint-Gobain 10mm–12mm Tempered",
+        title: "Saint-Gobain 10mmâ€“12mm Tempered",
         desc: "Heat-strengthened toughened glass engineered to crumble into harmless blunt granules under extreme impact.",
       },
       {
@@ -397,12 +397,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "fluted-partitions",
         number: "01",
         title: "Fluted & Bronze-Tinted Sliding Partitions",
-        tagline: "Light-Diffusing Privacy · Concealed Top Tracks",
+        tagline: "Light-Diffusing Privacy Â· Concealed Top Tracks",
         bestFor: "Living-Dining Dividers, Kitchens & Dressing Rooms",
-        specsLabel: "10–12mm Reeded / Tinted Tempered · Soft-Close",
+        specsLabel: "10â€“12mm Reeded / Tinted Tempered Â· Soft-Close",
         performanceRating: "Zero Floor Track",
-        turnaround: "10–14 Days",
-        image: "/images/services/toughened-glass.jpg",
+        turnaround: "10â€“14 Days",
+        image: "/images/services/toughened-glass.webp",
         overview:
           "Architectural fluted (reeded) or smoked bronze toughened glass panels glide smoothly on ceiling-mounted soft-close tracks to zone spaces without blocking daylight.",
         indianContext:
@@ -423,13 +423,13 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
       {
         id: "shower-cubicles",
         number: "02",
-        title: "Frameless 10mm–12mm Shower Cubicles",
-        tagline: "Strict Wet-Dry Bathroom Separation · SS-316 Hinges",
+        title: "Frameless 10mmâ€“12mm Shower Cubicles",
+        tagline: "Strict Wet-Dry Bathroom Separation Â· SS-316 Hinges",
         bestFor: "Master Bathrooms, Guest Baths & Penthouse Suites",
-        specsLabel: "10mm Clear / Low-Iron Glass · Silicone Seals",
+        specsLabel: "10mm Clear / Low-Iron Glass Â· Silicone Seals",
         performanceRating: "100% Rust-Free SS-316",
-        turnaround: "5–8 Days",
-        image: "/images/cat_bathroom.jpg",
+        turnaround: "5â€“8 Days",
+        image: "/images/cat_bathroom.webp",
         overview:
           "Custom laser-measured 10mm toughened glass panels with precision magnetic PVC door sweeps keep bathroom vanities and dry zones completely splash-free.",
         indianContext:
@@ -437,7 +437,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         pros: [
           "Makes compact bathrooms feel larger and spa-like compared to masonry walls",
           "Transparent magnetic sweeps prevent water leakage completely",
-          "Fast 5–8 day templating and installation turnaround",
+          "Fast 5â€“8 day templating and installation turnaround",
         ],
         cons: [
           "Hard water spots require hydrophobic nano-coating or quick squeegeeing",
@@ -451,14 +451,14 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "glass-railings",
         number: "03",
         title: "Laminated Glass Balustrades & Stair Railings",
-        tagline: "13.52mm–17.52mm PVB Laminated · Frameless Spigots",
+        tagline: "13.52mmâ€“17.52mm PVB Laminated Â· Frameless Spigots",
         bestFor: "Duplex Staircases, Double-Height Galleries & Balconies",
-        specsLabel: "6+6 / 8+8 SGP Laminated · SS-316 Base Shoe",
+        specsLabel: "6+6 / 8+8 SGP Laminated Â· SS-316 Base Shoe",
         performanceRating: "High-Load Safety Rated",
-        turnaround: "12–16 Days",
-        image: "/images/hero_living_room.jpg",
+        turnaround: "12â€“16 Days",
+        image: "/images/hero_living_room.webp",
         overview:
-          "Two sheets of toughened glass bonded by a tear-resistant PVB/SGP interlayer sit cleanly inside recessed aluminium base shoes or brushed brass spigots—holding firm even if cracked.",
+          "Two sheets of toughened glass bonded by a tear-resistant PVB/SGP interlayer sit cleanly inside recessed aluminium base shoes or brushed brass spigotsâ€”holding firm even if cracked.",
         indianContext:
           "Delivers safe child-friendly fall protection on duplex staircases and high-rise balconies without obstructing views.",
         pros: [
@@ -478,18 +478,18 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "wardrobe-kitchen-glass",
         number: "04",
         title: "Tinted & Back-Painted Architectural Glass",
-        tagline: "Lacobel Backsplashes · Smoked Display Shutters",
+        tagline: "Lacobel Backsplashes Â· Smoked Display Shutters",
         bestFor: "Modular Kitchens, Crockery Cabinets & Feature Walls",
         specsLabel: "6mm Lacquered Toughened / 5mm Tinted Glass",
         performanceRating: "Heat & Stain Proof",
-        turnaround: "7–10 Days",
-        image: "/images/Kitchen/IMG_20251031_125838.jpg",
+        turnaround: "7â€“10 Days",
+        image: "/images/Kitchen/IMG_20251031_125838.webp",
         overview:
           "Joint-free toughened back-painted glass backsplashes wipe clean of Indian turmeric and oil splatters in seconds, while smoked glass shutters elevate overhead cabinetry.",
         indianContext:
           "Eliminates dirty tile grout lines behind gas stoves and adds sleek depth to compact apartment kitchens.",
         pros: [
-          "Zero grout lines—100% stain-proof against turmeric, oil, and steam",
+          "Zero grout linesâ€”100% stain-proof against turmeric, oil, and steam",
           "Available in custom RAL shades to match any cabinet laminate",
           "Reflects light to make smaller kitchens feel brighter",
         ],
@@ -505,12 +505,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "commercial-glazing",
         number: "05",
         title: "Frameless Storefront & Spider Glazing",
-        tagline: "12mm Clear Toughened · Patch & Floor Spring Doors",
+        tagline: "12mm Clear Toughened Â· Patch & Floor Spring Doors",
         bestFor: "Cafes, Retail Boutiques, Showrooms & Commercial Lobbies",
-        specsLabel: "12mm Clear Toughened · Dorma/Ozone Floor Springs",
+        specsLabel: "12mm Clear Toughened Â· Dorma/Ozone Floor Springs",
         performanceRating: "Heavy Commercial Cycle",
-        turnaround: "10–14 Days",
-        image: "/images/acp_cladding/IMG_2802.jpg",
+        turnaround: "10â€“14 Days",
+        image: "/images/acp_cladding/IMG_2802.webp",
         overview:
           "Full-height 12mm frameless tempered shopfronts with heavy-duty hydraulic floor springs and SS patch fittings showcase retail interiors cleanly to street foot traffic.",
         indianContext:
@@ -538,12 +538,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleHighlight: "Acoustic Isolation",
     subtitle:
       "Multi-layered STC-55+ soundproofing systems combining rockwool cavities, Mass-Loaded Vinyl (MLV), acoustic PET felt panelling, and sealed doors for studios, podcasts, and serene homes.",
-    heroCardEyebrow: "NÜFORM ACOUSTIC LAB",
+    heroCardEyebrow: "NÃœFORM ACOUSTIC LAB",
     heroCardTitle: "Isolation (Blocking Noise) + Treatment (Echo Control)",
     standards: [
       {
         title: "STC-55+ Multi-Layer Barriers",
-        desc: "Double-stud decoupled drywall filled with 64–96 kg/m³ rockwool and 2mm–3mm Mass-Loaded Vinyl.",
+        desc: "Double-stud decoupled drywall filled with 64â€“96 kg/mÂ³ rockwool and 2mmâ€“3mm Mass-Loaded Vinyl.",
       },
       {
         title: "NRC 0.85+ Surface Absorption",
@@ -563,12 +563,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "vocal-podcast-booth",
         number: "01",
         title: "Vocal, Dubbing & Podcast Recording Booths",
-        tagline: "Dead-Quiet Noise Floor · Geometric PET Felt Arrays",
+        tagline: "Dead-Quiet Noise Floor Â· Geometric PET Felt Arrays",
         bestFor: "Creators, Musicians, Dubbing Studios & Voice-Over Rooms",
-        specsLabel: "STC 52–58 Wall Core · RT60 < 0.25s",
+        specsLabel: "STC 52â€“58 Wall Core Â· RT60 < 0.25s",
         performanceRating: "Broadcast Grade Quiet",
-        turnaround: "14–21 Days",
-        image: "/images/Soundproofing/IMG_1511.jpg",
+        turnaround: "14â€“21 Days",
+        image: "/images/Soundproofing/IMG_1511.webp",
         overview:
           "Custom-engineered modular recording booths combining decoupled acoustic wall cavities, full-coverage geometric PET felt panels, treated ceilings, and low-noise silent split-AC integration.",
         indianContext:
@@ -579,23 +579,23 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Includes isolated electrical points and silent air-conditioning routing",
         ],
         cons: [
-          "High-isolation acoustic walls reduce interior room width by 3–5 inches per side",
+          "High-isolation acoustic walls reduce interior room width by 3â€“5 inches per side",
           "Requires dedicated silent/baffled ventilation to stay cool during long sessions",
         ],
         nuformTip:
-          "Never mount electrical switchboards directly back-to-back across studio walls—stagger junction boxes and wrap them in acoustic putty pads.",
+          "Never mount electrical switchboards directly back-to-back across studio wallsâ€”stagger junction boxes and wrap them in acoustic putty pads.",
         consultationTopic: "Soundproofing & Acoustic Isolation",
       },
       {
         id: "checkerboard-acoustic",
         number: "02",
         title: "Checkered Acoustic Felt & Music Practice Rooms",
-        tagline: "Architectural Monochrome · Balanced Sound Absorption",
+        tagline: "Architectural Monochrome Â· Balanced Sound Absorption",
         bestFor: "Mixing Rooms, Jam Rooms, Gaming Setups & Quiet Studies",
-        specsLabel: "12mm–24mm Compressed PET Felt + Backing Core",
+        specsLabel: "12mmâ€“24mm Compressed PET Felt + Backing Core",
         performanceRating: "NRC 0.85 Absorption",
-        turnaround: "10–14 Days",
-        image: "/images/Soundproofing/IMG_2794.jpg",
+        turnaround: "10â€“14 Days",
+        image: "/images/Soundproofing/IMG_2794.webp",
         overview:
           "Floor-to-ceiling precision-cut acoustic felt tiles arranged in clean architectural checkerboard patterns tame harsh mid- and high-frequency reflections while looking effortlessly sleek.",
         indianContext:
@@ -617,12 +617,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "acoustic-doors",
         number: "03",
         title: "Sealed Acoustic Doors & Studio Isolation",
-        tagline: "Compression Gaskets · Automatic Drop-Down Thresholds",
+        tagline: "Compression Gaskets Â· Automatic Drop-Down Thresholds",
         bestFor: "Studio Entrances, Home Theatres & Executive Cabins",
-        specsLabel: "50–65mm Solid Core + MLV + Drop Seal",
-        performanceRating: "STC 42–48 Door Rating",
-        turnaround: "10–15 Days",
-        image: "/images/Soundproofing/IMG_1513.jpg",
+        specsLabel: "50â€“65mm Solid Core + MLV + Drop Seal",
+        performanceRating: "STC 42â€“48 Door Rating",
+        turnaround: "10â€“15 Days",
+        image: "/images/Soundproofing/IMG_1513.webp",
         overview:
           "A single millimeter air-gap around a door leaks up to 50% of sound. Our acoustic studio doors pack solid laminated cores, Mass-Loaded Vinyl, triple perimeter compression seals, and automatic drop-down floor sweeps.",
         indianContext:
@@ -633,7 +633,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Wrapped in matching acoustic felt or wood veneer",
         ],
         cons: [
-          "Substantially heavier than hollow flush doors—requires 4 heavy-duty SS ball-bearing hinges",
+          "Substantially heavier than hollow flush doorsâ€”requires 4 heavy-duty SS ball-bearing hinges",
           "Needs firm latching compression pressure to engage perimeter gaskets",
         ],
         nuformTip:
@@ -644,12 +644,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "home-theatre-acoustics",
         number: "04",
         title: "Dolby Atmos Home Theatre Acoustic Suites",
-        tagline: "Corner Bass Traps · Fluted Timber Diffusers",
+        tagline: "Corner Bass Traps Â· Fluted Timber Diffusers",
         bestFor: "Private Villa Cinemas, Media Lounges & Hi-Fi Rooms",
         specsLabel: "MLV + Rockwool + Fabric Track + Starlight Ceiling",
         performanceRating: "THX / Atmos Calibrated",
-        turnaround: "21–30 Days",
-        image: "/images/luxury_home_theatre.jpg",
+        turnaround: "21â€“30 Days",
+        image: "/images/luxury_home_theatre.webp",
         overview:
           "Full-room acoustic isolation and treatment integrating vertical fluted wood diffusers, concealed corner bass traps, fabric-wrapped absorption walls, and floating tiered seating risers.",
         indianContext:
@@ -664,7 +664,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Needs coordinated pre-wiring before acoustic wall framing closes",
         ],
         nuformTip:
-          "Always place thick broadband bass traps in all four vertical room corners—that's where muddy low-frequency boom builds up most.",
+          "Always place thick broadband bass traps in all four vertical room cornersâ€”that's where muddy low-frequency boom builds up most.",
         consultationTopic: "Home Theatre Design & Setup",
       },
     ],
@@ -677,7 +677,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleHighlight: "Facade Engineering",
     subtitle:
       "Fire-retardant PVDF Aluminium Composite Panel cladding, parametric elevation grids, structural glazing integration, and backlit 3D storefront facades built for Indian heat and monsoon rains.",
-    heroCardEyebrow: "NÜFORM FACADE ENGINEERING",
+    heroCardEyebrow: "NÃœFORM FACADE ENGINEERING",
     heroCardTitle: "UV-Shielded Weatherproof Elevations",
     standards: [
       {
@@ -702,23 +702,23 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "commercial-storefront",
         number: "01",
         title: "Commercial Storefront ACP Cladding",
-        tagline: "High-Gloss Brand Colors · Seamless Groove Joints",
+        tagline: "High-Gloss Brand Colors Â· Seamless Groove Joints",
         bestFor: "Cafes, Retail Flagships, Banks & Showrooms",
-        specsLabel: "4mm PVDF ACP · 12mm Groove Silicone Joints",
+        specsLabel: "4mm PVDF ACP Â· 12mm Groove Silicone Joints",
         performanceRating: "20-Year Color Fastness",
-        turnaround: "10–15 Days",
-        image: "/images/acp_cladding/IMG_2804.jpg",
+        turnaround: "10â€“15 Days",
+        image: "/images/acp_cladding/IMG_2804.webp",
         overview:
           "CNC V-grooved and folded Aluminium Composite Panels wrap tired masonry columns and shopfront fascias in vibrant, razor-straight architectural planes with crisp weather-sealed joints.",
         indianContext:
-          "Instantly transforms commercial storefronts on busy Indian high streets—resisting dust, exhaust stains, and blazing tropical sun.",
+          "Instantly transforms commercial storefronts on busy Indian high streetsâ€”resisting dust, exhaust stains, and blazing tropical sun.",
         pros: [
           "Dramatic instant curb-appeal makeover without heavy civil demolition",
           "Wipes clean effortlessly with mild soap and water",
           "Conceals tangled exterior electrical cables and shutter boxes neatly",
         ],
         cons: [
-          "Low-grade PE-coated panels fade outdoors—must insist on PVDF exterior coating",
+          "Low-grade PE-coated panels fade outdoorsâ€”must insist on PVDF exterior coating",
           "Sharp folded corners require experienced CNC routing & fabrication",
         ],
         nuformTip:
@@ -729,12 +729,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "acp-3d-signage",
         number: "02",
         title: "ACP Facades With 3D Backlit Channel Signage",
-        tagline: "Integrated Brand Elevation · Samsung LED Modules",
+        tagline: "Integrated Brand Elevation Â· Samsung LED Modules",
         bestFor: "Restaurants, Clinics, Corporate HQs & Retail Chains",
         specsLabel: "FR-Grade ACP + Laser-Cut Acrylic & SS Letters",
         performanceRating: "IP67 Weatherproof LED",
-        turnaround: "12–16 Days",
-        image: "/images/acp_cladding/IMG_20260419_070131.jpg",
+        turnaround: "12â€“16 Days",
+        image: "/images/acp_cladding/IMG_20260419_070131.webp",
         overview:
           "Pairs custom dual-tone matte/textured ACP facade cladding and soffit canopies with precision laser-cut 3D acrylic, brass, or stainless-steel illuminated channel letters.",
         indianContext:
@@ -756,12 +756,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "acp-glass-combo",
         number: "03",
         title: "ACP + Frameless Glass & Curtain Wall Systems",
-        tagline: "Dual-Material Modernity · Structural Silicone Seals",
+        tagline: "Dual-Material Modernity Â· Structural Silicone Seals",
         bestFor: "Commercial Plazas, Offices & Contemporary Residences",
         specsLabel: "ACP Framing + 12mm Toughened / DGU Glazing",
         performanceRating: "Thermal & Acoustic Shield",
-        turnaround: "15–21 Days",
-        image: "/images/acp_cladding/IMG_2802.jpg",
+        turnaround: "15â€“21 Days",
+        image: "/images/acp_cladding/IMG_2802.webp",
         overview:
           "Combines solid metallic or textured ACP bands with expansive floor-to-ceiling toughened glass bays, balancing thermal insulation with bright interior visibility.",
         indianContext:
@@ -783,18 +783,18 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "parametric-concrete-acp",
         number: "04",
         title: "Textured Concrete, Wood & Metallic Grid Panels",
-        tagline: "Natural Stone & Timber Aesthetics · Zero Porosity",
+        tagline: "Natural Stone & Timber Aesthetics Â· Zero Porosity",
         bestFor: "Luxury Villas, Boutique Hotels & Double-Height Lobbies",
         specsLabel: "Stone / Timber / Brushed Zinc Finish ACP & HPL",
         performanceRating: "Fire-Retardant Core",
-        turnaround: "12–18 Days",
-        image: "/images/urban_loft.jpg",
+        turnaround: "12â€“18 Days",
+        image: "/images/urban_loft.webp",
         overview:
           "Modern architectural ACP and High-Pressure Laminate (HPL) lines replicate raw architectural concrete, corten steel, walnut timber, and brushed titanium at a fraction of stone weight.",
         indianContext:
           "Eliminates efflorescence, moss staining, and heavy dead-load issues common with natural sandstone or exterior wood cladding in humid climates.",
         pros: [
-          "Lightweight (approx. 5.5 kg/m²) — puts minimal structural load on walls",
+          "Lightweight (approx. 5.5 kg/mÂ²) â€” puts minimal structural load on walls",
           "Zero moss growth, cracks, or annual wood-polishing costs",
           "Can wrap exterior pillars, soffits, and interior double-height lobbies alike",
         ],
@@ -816,12 +816,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
     titleHighlight: "Architectural Works",
     subtitle:
       "Multi-chamber steel-reinforced uPVC windows and balcony doors, 100% waterproof PVC modular cabinetry, and fluted WPC/PVC wall & ceiling louvers engineered against termites and humidity.",
-    heroCardEyebrow: "NÜFORM uPVC & WPC STANDARDS",
-    heroCardTitle: "Termite-Proof · Acoustic · Monsoon-Sealed",
+    heroCardEyebrow: "NÃœFORM uPVC & WPC STANDARDS",
+    heroCardTitle: "Termite-Proof Â· Acoustic Â· Monsoon-Sealed",
     standards: [
       {
         title: "Galvanized Steel-Reinforced Profiles",
-        desc: "Lead-free multi-chamber uPVC frames reinforced internally with 1.5mm–2.0mm GI steel channels.",
+        desc: "Lead-free multi-chamber uPVC frames reinforced internally with 1.5mmâ€“2.0mm GI steel channels.",
       },
       {
         title: "Fusion-Welded Leak-Proof Corners",
@@ -841,16 +841,16 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "upvc-windows",
         number: "01",
         title: "Multi-Chamber uPVC Sliding & Casement Windows",
-        tagline: "Thermal Insulation · Fusion-Welded Acoustic Seals",
+        tagline: "Thermal Insulation Â· Fusion-Welded Acoustic Seals",
         bestFor: "Apartments, Villas, Bedrooms & Coastal Homes",
-        specsLabel: "Lead-Free uPVC · GI Reinforced · 5–24mm Glass",
-        performanceRating: "30–40 dB Noise Drop",
-        turnaround: "10–15 Days",
-        image: "/images/services/pvc-upvc.jpg",
+        specsLabel: "Lead-Free uPVC Â· GI Reinforced Â· 5â€“24mm Glass",
+        performanceRating: "30â€“40 dB Noise Drop",
+        turnaround: "10â€“15 Days",
+        image: "/images/services/pvc-upvc.webp",
         overview:
           "Multi-chambered unplasticized PVC profiles reinforced internally with galvanized steel resist UV yellowing, monsoon leaks, and summer heat conduction far better than bare single-glass windows.",
         indianContext:
-          "Ideal for Chennai apartments facing busy roads or coastal winds—blocking traffic noise, monsoon seepage, and dust while cutting AC bills.",
+          "Ideal for Chennai apartments facing busy roads or coastal windsâ€”blocking traffic noise, monsoon seepage, and dust while cutting AC bills.",
         pros: [
           "Fusion-welded corners create a 100% watertight & airtight perimeter",
           "Superior thermal insulation over non-thermal aluminium frames",
@@ -868,12 +868,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "pvc-kitchen-vanity",
         number: "02",
         title: "Waterproof PVC Foam Board Kitchens & Vanities",
-        tagline: "Zero Swelling · 100% Termite & Borer Proof",
+        tagline: "Zero Swelling Â· 100% Termite & Borer Proof",
         bestFor: "Ground-Floor Homes, Damp Wet Kitchens & Bathroom Vanities",
         specsLabel: "18mm High-Density Rigid PVC / WPC Board",
         performanceRating: "100% Waterproof Core",
-        turnaround: "14–20 Days",
-        image: "/images/Kitchen/IMG_20251206_111724.jpg",
+        turnaround: "14â€“20 Days",
+        image: "/images/Kitchen/IMG_20251206_111724.webp",
         overview:
           "Engineered from high-density rigid PVC/WPC foam boards, these modular under-sink cabinets, utility cupboards, and bathroom vanities stay completely unaffected even by direct water leaks.",
         indianContext:
@@ -884,7 +884,7 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
           "Can be finished in sleek acrylic, PU lacquer, or matte laminates",
         ],
         cons: [
-          "Low-density cheap PVC boards have weak screw-holding—must use high-density (>0.65 g/cm³) WPC/PVC",
+          "Low-density cheap PVC boards have weak screw-holdingâ€”must use high-density (>0.65 g/cmÂ³) WPC/PVC",
           "Not suited for unsupported extra-wide heavy stone spans without bracing",
         ],
         nuformTip:
@@ -895,18 +895,18 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "wpc-fluted-louvers",
         number: "03",
         title: "Fluted WPC & PVC Wall & Ceiling Louvers",
-        tagline: "Warm Timber Textures · Instant Dry Installation",
+        tagline: "Warm Timber Textures Â· Instant Dry Installation",
         bestFor: "TV Walls, Living Feature Walls, Ceilings & Salons",
-        specsLabel: "8ft–9.5ft Interlocking WPC Fluted Profiles",
+        specsLabel: "8ftâ€“9.5ft Interlocking WPC Fluted Profiles",
         performanceRating: "Zero Polishing Needed",
-        turnaround: "3–5 Days",
-        image: "/images/Falls_ceiling/IMG_20260427_112310.jpg",
+        turnaround: "3â€“5 Days",
+        image: "/images/Falls_ceiling/IMG_20260427_112310.webp",
         overview:
           "Interlocking Wood-Plastic Composite (WPC) and high-grade PVC fluted louver panels deliver rich oak, teak, and charcoal ribbed wall textures with rapid clip-on installation.",
         indianContext:
           "Covers uneven walls or damp-prone ground-floor plaster cleanly in days without messy sanding, polishing, or veneer odor.",
         pros: [
-          "Rapid 3–5 day clean installation directly over existing walls",
+          "Rapid 3â€“5 day clean installation directly over existing walls",
           "Termite-proof, washable, and resistant to damp wall patches",
           "Wide palette of walnut, oak, marble, and matte charcoal flutes",
         ],
@@ -922,12 +922,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "upvc-balcony-french",
         number: "04",
         title: "Double-Glazed uPVC Balcony & French Doors",
-        tagline: "Multi-Point Security Locks · Sound-Insulated Glass",
+        tagline: "Multi-Point Security Locks Â· Sound-Insulated Glass",
         bestFor: "Balconies, Terrace Doors & Garden Sit-Outs",
-        specsLabel: "Toughened / DGU Glass · Heavy Duty Hinges",
+        specsLabel: "Toughened / DGU Glass Â· Heavy Duty Hinges",
         performanceRating: "Cyclone & Wind Rated",
-        turnaround: "12–16 Days",
-        image: "/images/smart_home.jpg",
+        turnaround: "12â€“16 Days",
+        image: "/images/smart_home.webp",
         overview:
           "Heavy-duty steel-reinforced uPVC French casement and lift-and-slide balcony doors seal bedrooms and lounges tightly against monsoon gusts and outdoor noise.",
         indianContext:
@@ -949,12 +949,12 @@ export const SERVICE_PAGES: Record<string, ServicePageConfig> = {
         id: "upvc-bath-doors",
         number: "05",
         title: "Waterproof uPVC Bathroom & Utility Doors",
-        tagline: "Zero Warping · Rot-Free Lifetime Frame & Shutter",
+        tagline: "Zero Warping Â· Rot-Free Lifetime Frame & Shutter",
         bestFor: "Bathrooms, Utility Areas, Store Rooms & Terraces",
         specsLabel: "60mm uPVC Frame + Insulated Panel / Frosted Glass",
         performanceRating: "100% Wet-Area Safe",
-        turnaround: "5–7 Days",
-        image: "/images/cat_bathroom.jpg",
+        turnaround: "5â€“7 Days",
+        image: "/images/cat_bathroom.webp",
         overview:
           "Unlike wooden bathroom doors that swell, peel, and stick at the bottom within two monsoons, rigid uPVC door frames and solid insulated panels stay crisp and smooth permanently.",
         indianContext:
